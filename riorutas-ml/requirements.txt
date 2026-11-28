@@ -1,0 +1,4 @@
+# El cuaderno genera los pines de ML exactos de la sesión de entrenamiento.
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+django-cors-headers>=4.7,<5

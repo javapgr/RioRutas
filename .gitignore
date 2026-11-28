@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+db.sqlite3
+frontend/.npm-cache/
+ml/viajes.csv
+riorutas-ml/prediccion/modelos/*
+!riorutas-ml/prediccion/modelos/.gitkeep
