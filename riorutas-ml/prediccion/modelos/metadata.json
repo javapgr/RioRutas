@@ -1,0 +1,171 @@
+{
+  "version": "1.0",
+  "mae_test": 1.4773,
+  "mae_base": 18.3249,
+  "filas": 480,
+  "filas_prueba": 96,
+  "rutas_entrenamiento": [
+    [
+      "caballococha",
+      "iquitos"
+    ],
+    [
+      "caballococha",
+      "pevas"
+    ],
+    [
+      "caballococha",
+      "santa rosa"
+    ],
+    [
+      "contamana",
+      "iquitos"
+    ],
+    [
+      "contamana",
+      "pucallpa"
+    ],
+    [
+      "contamana",
+      "requena"
+    ],
+    [
+      "indiana",
+      "iquitos"
+    ],
+    [
+      "iquitos",
+      "caballococha"
+    ],
+    [
+      "iquitos",
+      "contamana"
+    ],
+    [
+      "iquitos",
+      "indiana"
+    ],
+    [
+      "iquitos",
+      "jenaro herrera"
+    ],
+    [
+      "iquitos",
+      "lagunas"
+    ],
+    [
+      "iquitos",
+      "mazán"
+    ],
+    [
+      "iquitos",
+      "nauta"
+    ],
+    [
+      "iquitos",
+      "pevas"
+    ],
+    [
+      "iquitos",
+      "pucallpa"
+    ],
+    [
+      "iquitos",
+      "requena"
+    ],
+    [
+      "iquitos",
+      "san lorenzo"
+    ],
+    [
+      "iquitos",
+      "santa rosa"
+    ],
+    [
+      "iquitos",
+      "tamshiyacu"
+    ],
+    [
+      "iquitos",
+      "yurimaguas"
+    ],
+    [
+      "jenaro herrera",
+      "iquitos"
+    ],
+    [
+      "lagunas",
+      "iquitos"
+    ],
+    [
+      "lagunas",
+      "yurimaguas"
+    ],
+    [
+      "mazán",
+      "iquitos"
+    ],
+    [
+      "nauta",
+      "iquitos"
+    ],
+    [
+      "nauta",
+      "requena"
+    ],
+    [
+      "pevas",
+      "caballococha"
+    ],
+    [
+      "pevas",
+      "iquitos"
+    ],
+    [
+      "pucallpa",
+      "contamana"
+    ],
+    [
+      "pucallpa",
+      "iquitos"
+    ],
+    [
+      "requena",
+      "contamana"
+    ],
+    [
+      "requena",
+      "iquitos"
+    ],
+    [
+      "requena",
+      "nauta"
+    ],
+    [
+      "san lorenzo",
+      "iquitos"
+    ],
+    [
+      "santa rosa",
+      "caballococha"
+    ],
+    [
+      "santa rosa",
+      "iquitos"
+    ],
+    [
+      "tamshiyacu",
+      "iquitos"
+    ],
+    [
+      "yurimaguas",
+      "iquitos"
+    ],
+    [
+      "yurimaguas",
+      "lagunas"
+    ]
+  ],
+  "datos": "prueba",
+  "advertencia": "Entrenado con ml/viajes.csv (DATOS_DE_PRUEBA), no con la exportación real de MySQL."
+}

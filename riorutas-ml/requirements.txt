@@ -1,4 +1,13 @@
 # El cuaderno genera los pines de ML exactos de la sesión de entrenamiento.
+# Los de abajo son los de Python 3.12 usados para el modelo de PRUEBA
+# que está en prediccion/modelos/. Al reentrenar en Colab, reemplázalos
+# por las líneas que imprime el cuaderno.
 Django>=5.2,<5.3
 djangorestframework>=3.16,<4
 django-cors-headers>=4.7,<5
+tensorflow==2.21.0
+keras==3.15.1
+scikit-learn==1.9.1
+numpy==2.5.5
+pandas==3.1.1
+joblib==1.6.0
