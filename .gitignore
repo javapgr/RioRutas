@@ -8,6 +8,11 @@ dist/
 .ipynb_checkpoints/
 db.sqlite3
 frontend/.npm-cache/
-ml/viajes.csv
+# viajes.csv y los tres artefactos de prediccion/modelos sí se versionan:
+# son datos y un modelo de PRUEBA para que la API responda antes del Colab.
+# El equipo debe reemplazarlos con la exportación real de MySQL.
 riorutas-ml/prediccion/modelos/*
 !riorutas-ml/prediccion/modelos/.gitkeep
+!riorutas-ml/prediccion/modelos/modelo_tiempo.keras
+!riorutas-ml/prediccion/modelos/preprocesador.joblib
+!riorutas-ml/prediccion/modelos/metadata.json

@@ -1,0 +1,481 @@
+origen,destino,tipo_embarcacion,sentido,temporada,distancia_km,duracion_horas,fuente
+Iquitos,Nauta,lancha,bajada,creciente,113,11.36,DATOS_DE_PRUEBA
+Iquitos,Nauta,lancha,bajada,vaciante,113,13.72,DATOS_DE_PRUEBA
+Iquitos,Nauta,lancha,surcada,creciente,113,18.52,DATOS_DE_PRUEBA
+Iquitos,Nauta,lancha,surcada,vaciante,113,20.98,DATOS_DE_PRUEBA
+Iquitos,Nauta,rapido,bajada,creciente,113,4.91,DATOS_DE_PRUEBA
+Iquitos,Nauta,rapido,bajada,vaciante,113,5.57,DATOS_DE_PRUEBA
+Iquitos,Nauta,rapido,surcada,creciente,113,8.16,DATOS_DE_PRUEBA
+Iquitos,Nauta,rapido,surcada,vaciante,113,8.68,DATOS_DE_PRUEBA
+Iquitos,Nauta,ferry,bajada,creciente,113,5.38,DATOS_DE_PRUEBA
+Iquitos,Nauta,ferry,bajada,vaciante,113,6.6,DATOS_DE_PRUEBA
+Iquitos,Nauta,ferry,surcada,creciente,113,8.93,DATOS_DE_PRUEBA
+Iquitos,Nauta,ferry,surcada,vaciante,113,10.17,DATOS_DE_PRUEBA
+Nauta,Iquitos,lancha,bajada,creciente,113,11.78,DATOS_DE_PRUEBA
+Nauta,Iquitos,lancha,bajada,vaciante,113,13.9,DATOS_DE_PRUEBA
+Nauta,Iquitos,lancha,surcada,creciente,113,17.99,DATOS_DE_PRUEBA
+Nauta,Iquitos,lancha,surcada,vaciante,113,19.41,DATOS_DE_PRUEBA
+Nauta,Iquitos,rapido,bajada,creciente,113,4.99,DATOS_DE_PRUEBA
+Nauta,Iquitos,rapido,bajada,vaciante,113,6.32,DATOS_DE_PRUEBA
+Nauta,Iquitos,rapido,surcada,creciente,113,8.05,DATOS_DE_PRUEBA
+Nauta,Iquitos,rapido,surcada,vaciante,113,8.74,DATOS_DE_PRUEBA
+Nauta,Iquitos,ferry,bajada,creciente,113,5.56,DATOS_DE_PRUEBA
+Nauta,Iquitos,ferry,bajada,vaciante,113,6.14,DATOS_DE_PRUEBA
+Nauta,Iquitos,ferry,surcada,creciente,113,8.71,DATOS_DE_PRUEBA
+Nauta,Iquitos,ferry,surcada,vaciante,113,9.87,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,lancha,bajada,creciente,32,3.37,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,lancha,bajada,vaciante,32,3.87,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,lancha,surcada,creciente,32,5.36,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,lancha,surcada,vaciante,32,5.82,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,rapido,bajada,creciente,32,1.45,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,rapido,bajada,vaciante,32,1.61,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,rapido,surcada,creciente,32,2.33,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,rapido,surcada,vaciante,32,2.32,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,ferry,bajada,creciente,32,1.36,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,ferry,bajada,vaciante,32,1.81,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,ferry,surcada,creciente,32,2.4,DATOS_DE_PRUEBA
+Iquitos,Tamshiyacu,ferry,surcada,vaciante,32,2.84,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,lancha,bajada,creciente,32,3.34,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,lancha,bajada,vaciante,32,3.7,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,lancha,surcada,creciente,32,5.47,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,lancha,surcada,vaciante,32,5.5,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,rapido,bajada,creciente,32,1.39,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,rapido,bajada,vaciante,32,1.67,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,rapido,surcada,creciente,32,2.29,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,rapido,surcada,vaciante,32,2.58,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,ferry,bajada,creciente,32,1.58,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,ferry,bajada,vaciante,32,1.89,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,ferry,surcada,creciente,32,2.58,DATOS_DE_PRUEBA
+Tamshiyacu,Iquitos,ferry,surcada,vaciante,32,2.79,DATOS_DE_PRUEBA
+Iquitos,Indiana,lancha,bajada,creciente,48,4.72,DATOS_DE_PRUEBA
+Iquitos,Indiana,lancha,bajada,vaciante,48,5.69,DATOS_DE_PRUEBA
+Iquitos,Indiana,lancha,surcada,creciente,48,7.74,DATOS_DE_PRUEBA
+Iquitos,Indiana,lancha,surcada,vaciante,48,8.83,DATOS_DE_PRUEBA
+Iquitos,Indiana,rapido,bajada,creciente,48,2.07,DATOS_DE_PRUEBA
+Iquitos,Indiana,rapido,bajada,vaciante,48,2.8,DATOS_DE_PRUEBA
+Iquitos,Indiana,rapido,surcada,creciente,48,3.29,DATOS_DE_PRUEBA
+Iquitos,Indiana,rapido,surcada,vaciante,48,3.55,DATOS_DE_PRUEBA
+Iquitos,Indiana,ferry,bajada,creciente,48,2.39,DATOS_DE_PRUEBA
+Iquitos,Indiana,ferry,bajada,vaciante,48,2.97,DATOS_DE_PRUEBA
+Iquitos,Indiana,ferry,surcada,creciente,48,3.84,DATOS_DE_PRUEBA
+Iquitos,Indiana,ferry,surcada,vaciante,48,4.26,DATOS_DE_PRUEBA
+Indiana,Iquitos,lancha,bajada,creciente,48,5.17,DATOS_DE_PRUEBA
+Indiana,Iquitos,lancha,bajada,vaciante,48,5.85,DATOS_DE_PRUEBA
+Indiana,Iquitos,lancha,surcada,creciente,48,7.4,DATOS_DE_PRUEBA
+Indiana,Iquitos,lancha,surcada,vaciante,48,8.43,DATOS_DE_PRUEBA
+Indiana,Iquitos,rapido,bajada,creciente,48,2.19,DATOS_DE_PRUEBA
+Indiana,Iquitos,rapido,bajada,vaciante,48,2.37,DATOS_DE_PRUEBA
+Indiana,Iquitos,rapido,surcada,creciente,48,3.42,DATOS_DE_PRUEBA
+Indiana,Iquitos,rapido,surcada,vaciante,48,3.77,DATOS_DE_PRUEBA
+Indiana,Iquitos,ferry,bajada,creciente,48,2.27,DATOS_DE_PRUEBA
+Indiana,Iquitos,ferry,bajada,vaciante,48,2.88,DATOS_DE_PRUEBA
+Indiana,Iquitos,ferry,surcada,creciente,48,3.85,DATOS_DE_PRUEBA
+Indiana,Iquitos,ferry,surcada,vaciante,48,4.53,DATOS_DE_PRUEBA
+Iquitos,Mazán,lancha,bajada,creciente,38,3.95,DATOS_DE_PRUEBA
+Iquitos,Mazán,lancha,bajada,vaciante,38,4.52,DATOS_DE_PRUEBA
+Iquitos,Mazán,lancha,surcada,creciente,38,6.1,DATOS_DE_PRUEBA
+Iquitos,Mazán,lancha,surcada,vaciante,38,6.58,DATOS_DE_PRUEBA
+Iquitos,Mazán,rapido,bajada,creciente,38,1.73,DATOS_DE_PRUEBA
+Iquitos,Mazán,rapido,bajada,vaciante,38,1.96,DATOS_DE_PRUEBA
+Iquitos,Mazán,rapido,surcada,creciente,38,2.69,DATOS_DE_PRUEBA
+Iquitos,Mazán,rapido,surcada,vaciante,38,3.05,DATOS_DE_PRUEBA
+Iquitos,Mazán,ferry,bajada,creciente,38,1.77,DATOS_DE_PRUEBA
+Iquitos,Mazán,ferry,bajada,vaciante,38,2.18,DATOS_DE_PRUEBA
+Iquitos,Mazán,ferry,surcada,creciente,38,2.73,DATOS_DE_PRUEBA
+Iquitos,Mazán,ferry,surcada,vaciante,38,3.09,DATOS_DE_PRUEBA
+Mazán,Iquitos,lancha,bajada,creciente,38,3.75,DATOS_DE_PRUEBA
+Mazán,Iquitos,lancha,bajada,vaciante,38,4.74,DATOS_DE_PRUEBA
+Mazán,Iquitos,lancha,surcada,creciente,38,6.59,DATOS_DE_PRUEBA
+Mazán,Iquitos,lancha,surcada,vaciante,38,6.83,DATOS_DE_PRUEBA
+Mazán,Iquitos,rapido,bajada,creciente,38,1.68,DATOS_DE_PRUEBA
+Mazán,Iquitos,rapido,bajada,vaciante,38,2.02,DATOS_DE_PRUEBA
+Mazán,Iquitos,rapido,surcada,creciente,38,2.83,DATOS_DE_PRUEBA
+Mazán,Iquitos,rapido,surcada,vaciante,38,3.07,DATOS_DE_PRUEBA
+Mazán,Iquitos,ferry,bajada,creciente,38,1.85,DATOS_DE_PRUEBA
+Mazán,Iquitos,ferry,bajada,vaciante,38,2.11,DATOS_DE_PRUEBA
+Mazán,Iquitos,ferry,surcada,creciente,38,3.09,DATOS_DE_PRUEBA
+Mazán,Iquitos,ferry,surcada,vaciante,38,3.3,DATOS_DE_PRUEBA
+Iquitos,Pevas,lancha,bajada,creciente,155,16.55,DATOS_DE_PRUEBA
+Iquitos,Pevas,lancha,bajada,vaciante,155,18.95,DATOS_DE_PRUEBA
+Iquitos,Pevas,lancha,surcada,creciente,155,27.77,DATOS_DE_PRUEBA
+Iquitos,Pevas,lancha,surcada,vaciante,155,27.45,DATOS_DE_PRUEBA
+Iquitos,Pevas,rapido,bajada,creciente,155,7.26,DATOS_DE_PRUEBA
+Iquitos,Pevas,rapido,bajada,vaciante,155,8.23,DATOS_DE_PRUEBA
+Iquitos,Pevas,rapido,surcada,creciente,155,10.77,DATOS_DE_PRUEBA
+Iquitos,Pevas,rapido,surcada,vaciante,155,11.44,DATOS_DE_PRUEBA
+Iquitos,Pevas,ferry,bajada,creciente,155,7.4,DATOS_DE_PRUEBA
+Iquitos,Pevas,ferry,bajada,vaciante,155,9.59,DATOS_DE_PRUEBA
+Iquitos,Pevas,ferry,surcada,creciente,155,12.57,DATOS_DE_PRUEBA
+Iquitos,Pevas,ferry,surcada,vaciante,155,13.66,DATOS_DE_PRUEBA
+Pevas,Iquitos,lancha,bajada,creciente,155,14.01,DATOS_DE_PRUEBA
+Pevas,Iquitos,lancha,bajada,vaciante,155,19.58,DATOS_DE_PRUEBA
+Pevas,Iquitos,lancha,surcada,creciente,155,26.16,DATOS_DE_PRUEBA
+Pevas,Iquitos,lancha,surcada,vaciante,155,27.21,DATOS_DE_PRUEBA
+Pevas,Iquitos,rapido,bajada,creciente,155,6.58,DATOS_DE_PRUEBA
+Pevas,Iquitos,rapido,bajada,vaciante,155,8.19,DATOS_DE_PRUEBA
+Pevas,Iquitos,rapido,surcada,creciente,155,11.88,DATOS_DE_PRUEBA
+Pevas,Iquitos,rapido,surcada,vaciante,155,11.48,DATOS_DE_PRUEBA
+Pevas,Iquitos,ferry,bajada,creciente,155,7.31,DATOS_DE_PRUEBA
+Pevas,Iquitos,ferry,bajada,vaciante,155,9.56,DATOS_DE_PRUEBA
+Pevas,Iquitos,ferry,surcada,creciente,155,11.88,DATOS_DE_PRUEBA
+Pevas,Iquitos,ferry,surcada,vaciante,155,13.04,DATOS_DE_PRUEBA
+Iquitos,Caballococha,lancha,bajada,creciente,310,31.51,DATOS_DE_PRUEBA
+Iquitos,Caballococha,lancha,bajada,vaciante,310,35.82,DATOS_DE_PRUEBA
+Iquitos,Caballococha,lancha,surcada,creciente,310,51.56,DATOS_DE_PRUEBA
+Iquitos,Caballococha,lancha,surcada,vaciante,310,52.76,DATOS_DE_PRUEBA
+Iquitos,Caballococha,rapido,bajada,creciente,310,14.09,DATOS_DE_PRUEBA
+Iquitos,Caballococha,rapido,bajada,vaciante,310,16.39,DATOS_DE_PRUEBA
+Iquitos,Caballococha,rapido,surcada,creciente,310,24.31,DATOS_DE_PRUEBA
+Iquitos,Caballococha,rapido,surcada,vaciante,310,24.4,DATOS_DE_PRUEBA
+Iquitos,Caballococha,ferry,bajada,creciente,310,15.82,DATOS_DE_PRUEBA
+Iquitos,Caballococha,ferry,bajada,vaciante,310,16.97,DATOS_DE_PRUEBA
+Iquitos,Caballococha,ferry,surcada,creciente,310,24.12,DATOS_DE_PRUEBA
+Iquitos,Caballococha,ferry,surcada,vaciante,310,26.89,DATOS_DE_PRUEBA
+Caballococha,Iquitos,lancha,bajada,creciente,310,33.84,DATOS_DE_PRUEBA
+Caballococha,Iquitos,lancha,bajada,vaciante,310,35.07,DATOS_DE_PRUEBA
+Caballococha,Iquitos,lancha,surcada,creciente,310,53.33,DATOS_DE_PRUEBA
+Caballococha,Iquitos,lancha,surcada,vaciante,310,57.28,DATOS_DE_PRUEBA
+Caballococha,Iquitos,rapido,bajada,creciente,310,14.48,DATOS_DE_PRUEBA
+Caballococha,Iquitos,rapido,bajada,vaciante,310,16.91,DATOS_DE_PRUEBA
+Caballococha,Iquitos,rapido,surcada,creciente,310,22.1,DATOS_DE_PRUEBA
+Caballococha,Iquitos,rapido,surcada,vaciante,310,23.53,DATOS_DE_PRUEBA
+Caballococha,Iquitos,ferry,bajada,creciente,310,14.07,DATOS_DE_PRUEBA
+Caballococha,Iquitos,ferry,bajada,vaciante,310,18.18,DATOS_DE_PRUEBA
+Caballococha,Iquitos,ferry,surcada,creciente,310,24.04,DATOS_DE_PRUEBA
+Caballococha,Iquitos,ferry,surcada,vaciante,310,28.91,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,lancha,bajada,creciente,240,23.62,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,lancha,bajada,vaciante,240,29.8,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,lancha,surcada,creciente,240,36.73,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,lancha,surcada,vaciante,240,42.43,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,rapido,bajada,creciente,240,10.61,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,rapido,bajada,vaciante,240,13.16,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,rapido,surcada,creciente,240,18.18,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,rapido,surcada,vaciante,240,18.62,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,ferry,bajada,creciente,240,10.96,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,ferry,bajada,vaciante,240,14.24,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,ferry,surcada,creciente,240,19.21,DATOS_DE_PRUEBA
+Iquitos,Santa Rosa,ferry,surcada,vaciante,240,20.97,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,lancha,bajada,creciente,240,23.53,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,lancha,bajada,vaciante,240,30.87,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,lancha,surcada,creciente,240,39.68,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,lancha,surcada,vaciante,240,44.56,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,rapido,bajada,creciente,240,11.09,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,rapido,bajada,vaciante,240,13.03,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,rapido,surcada,creciente,240,17.29,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,rapido,surcada,vaciante,240,20.46,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,ferry,bajada,creciente,240,11.66,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,ferry,bajada,vaciante,240,13.77,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,ferry,surcada,creciente,240,18.87,DATOS_DE_PRUEBA
+Santa Rosa,Iquitos,ferry,surcada,vaciante,240,21.89,DATOS_DE_PRUEBA
+Iquitos,Requena,lancha,bajada,creciente,180,18.32,DATOS_DE_PRUEBA
+Iquitos,Requena,lancha,bajada,vaciante,180,22.55,DATOS_DE_PRUEBA
+Iquitos,Requena,lancha,surcada,creciente,180,31.24,DATOS_DE_PRUEBA
+Iquitos,Requena,lancha,surcada,vaciante,180,31.65,DATOS_DE_PRUEBA
+Iquitos,Requena,rapido,bajada,creciente,180,7.26,DATOS_DE_PRUEBA
+Iquitos,Requena,rapido,bajada,vaciante,180,9.64,DATOS_DE_PRUEBA
+Iquitos,Requena,rapido,surcada,creciente,180,12.93,DATOS_DE_PRUEBA
+Iquitos,Requena,rapido,surcada,vaciante,180,13.61,DATOS_DE_PRUEBA
+Iquitos,Requena,ferry,bajada,creciente,180,8.99,DATOS_DE_PRUEBA
+Iquitos,Requena,ferry,bajada,vaciante,180,10.75,DATOS_DE_PRUEBA
+Iquitos,Requena,ferry,surcada,creciente,180,13.45,DATOS_DE_PRUEBA
+Iquitos,Requena,ferry,surcada,vaciante,180,15.75,DATOS_DE_PRUEBA
+Requena,Iquitos,lancha,bajada,creciente,180,18.06,DATOS_DE_PRUEBA
+Requena,Iquitos,lancha,bajada,vaciante,180,20.56,DATOS_DE_PRUEBA
+Requena,Iquitos,lancha,surcada,creciente,180,30.25,DATOS_DE_PRUEBA
+Requena,Iquitos,lancha,surcada,vaciante,180,32.33,DATOS_DE_PRUEBA
+Requena,Iquitos,rapido,bajada,creciente,180,7.6,DATOS_DE_PRUEBA
+Requena,Iquitos,rapido,bajada,vaciante,180,9.74,DATOS_DE_PRUEBA
+Requena,Iquitos,rapido,surcada,creciente,180,13.08,DATOS_DE_PRUEBA
+Requena,Iquitos,rapido,surcada,vaciante,180,13.63,DATOS_DE_PRUEBA
+Requena,Iquitos,ferry,bajada,creciente,180,8.81,DATOS_DE_PRUEBA
+Requena,Iquitos,ferry,bajada,vaciante,180,10.94,DATOS_DE_PRUEBA
+Requena,Iquitos,ferry,surcada,creciente,180,13.63,DATOS_DE_PRUEBA
+Requena,Iquitos,ferry,surcada,vaciante,180,15.65,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,lancha,bajada,creciente,220,22.27,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,lancha,bajada,vaciante,220,29.67,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,lancha,surcada,creciente,220,33.19,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,lancha,surcada,vaciante,220,40.84,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,rapido,bajada,creciente,220,9.48,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,rapido,bajada,vaciante,220,11.58,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,rapido,surcada,creciente,220,16.98,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,rapido,surcada,vaciante,220,17.09,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,ferry,bajada,creciente,220,11.64,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,ferry,bajada,vaciante,220,12.54,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,ferry,surcada,creciente,220,17.48,DATOS_DE_PRUEBA
+Iquitos,Jenaro Herrera,ferry,surcada,vaciante,220,18.39,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,lancha,bajada,creciente,220,21.58,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,lancha,bajada,vaciante,220,27.0,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,lancha,surcada,creciente,220,35.77,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,lancha,surcada,vaciante,220,39.96,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,rapido,bajada,creciente,220,8.7,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,rapido,bajada,vaciante,220,12.68,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,rapido,surcada,creciente,220,15.53,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,rapido,surcada,vaciante,220,18.44,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,ferry,bajada,creciente,220,10.1,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,ferry,bajada,vaciante,220,12.96,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,ferry,surcada,creciente,220,19.66,DATOS_DE_PRUEBA
+Jenaro Herrera,Iquitos,ferry,surcada,vaciante,220,18.07,DATOS_DE_PRUEBA
+Iquitos,Contamana,lancha,bajada,creciente,680,64.19,DATOS_DE_PRUEBA
+Iquitos,Contamana,lancha,bajada,vaciante,680,81.18,DATOS_DE_PRUEBA
+Iquitos,Contamana,lancha,surcada,creciente,680,114.36,DATOS_DE_PRUEBA
+Iquitos,Contamana,lancha,surcada,vaciante,680,126.22,DATOS_DE_PRUEBA
+Iquitos,Contamana,rapido,bajada,creciente,680,31.45,DATOS_DE_PRUEBA
+Iquitos,Contamana,rapido,bajada,vaciante,680,35.53,DATOS_DE_PRUEBA
+Iquitos,Contamana,rapido,surcada,creciente,680,44.87,DATOS_DE_PRUEBA
+Iquitos,Contamana,rapido,surcada,vaciante,680,51.82,DATOS_DE_PRUEBA
+Iquitos,Contamana,ferry,bajada,creciente,680,34.52,DATOS_DE_PRUEBA
+Iquitos,Contamana,ferry,bajada,vaciante,680,40.36,DATOS_DE_PRUEBA
+Iquitos,Contamana,ferry,surcada,creciente,680,48.51,DATOS_DE_PRUEBA
+Iquitos,Contamana,ferry,surcada,vaciante,680,58.05,DATOS_DE_PRUEBA
+Contamana,Iquitos,lancha,bajada,creciente,680,73.16,DATOS_DE_PRUEBA
+Contamana,Iquitos,lancha,bajada,vaciante,680,91.2,DATOS_DE_PRUEBA
+Contamana,Iquitos,lancha,surcada,creciente,680,114.81,DATOS_DE_PRUEBA
+Contamana,Iquitos,lancha,surcada,vaciante,680,124.1,DATOS_DE_PRUEBA
+Contamana,Iquitos,rapido,bajada,creciente,680,28.06,DATOS_DE_PRUEBA
+Contamana,Iquitos,rapido,bajada,vaciante,680,34.58,DATOS_DE_PRUEBA
+Contamana,Iquitos,rapido,surcada,creciente,680,48.46,DATOS_DE_PRUEBA
+Contamana,Iquitos,rapido,surcada,vaciante,680,54.05,DATOS_DE_PRUEBA
+Contamana,Iquitos,ferry,bajada,creciente,680,33.55,DATOS_DE_PRUEBA
+Contamana,Iquitos,ferry,bajada,vaciante,680,38.68,DATOS_DE_PRUEBA
+Contamana,Iquitos,ferry,surcada,creciente,680,50.43,DATOS_DE_PRUEBA
+Contamana,Iquitos,ferry,surcada,vaciante,680,56.1,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,lancha,bajada,creciente,1120,107.46,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,lancha,bajada,vaciante,1120,141.06,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,lancha,surcada,creciente,1120,165.25,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,lancha,surcada,vaciante,1120,198.57,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,rapido,bajada,creciente,1120,49.94,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,rapido,bajada,vaciante,1120,63.25,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,rapido,surcada,creciente,1120,79.9,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,rapido,surcada,vaciante,1120,90.98,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,ferry,bajada,creciente,1120,52.88,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,ferry,bajada,vaciante,1120,62.94,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,ferry,surcada,creciente,1120,84.95,DATOS_DE_PRUEBA
+Iquitos,Pucallpa,ferry,surcada,vaciante,1120,102.34,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,lancha,bajada,creciente,1120,118.43,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,lancha,bajada,vaciante,1120,140.09,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,lancha,surcada,creciente,1120,212.08,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,lancha,surcada,vaciante,1120,201.3,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,rapido,bajada,creciente,1120,50.32,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,rapido,bajada,vaciante,1120,60.02,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,rapido,surcada,creciente,1120,78.85,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,rapido,surcada,vaciante,1120,96.13,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,ferry,bajada,creciente,1120,57.5,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,ferry,bajada,vaciante,1120,61.02,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,ferry,surcada,creciente,1120,86.03,DATOS_DE_PRUEBA
+Pucallpa,Iquitos,ferry,surcada,vaciante,1120,97.61,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,lancha,bajada,creciente,530,55.53,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,lancha,bajada,vaciante,530,60.94,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,lancha,surcada,creciente,530,78.42,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,lancha,surcada,vaciante,530,87.22,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,rapido,bajada,creciente,530,23.09,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,rapido,bajada,vaciante,530,27.88,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,rapido,surcada,creciente,530,38.27,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,rapido,surcada,vaciante,530,39.77,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,ferry,bajada,creciente,530,24.08,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,ferry,bajada,vaciante,530,28.01,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,ferry,surcada,creciente,530,42.07,DATOS_DE_PRUEBA
+Iquitos,Yurimaguas,ferry,surcada,vaciante,530,46.07,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,lancha,bajada,creciente,530,56.04,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,lancha,bajada,vaciante,530,67.18,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,lancha,surcada,creciente,530,86.53,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,lancha,surcada,vaciante,530,101.19,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,rapido,bajada,creciente,530,23.02,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,rapido,bajada,vaciante,530,27.18,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,rapido,surcada,creciente,530,36.81,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,rapido,surcada,vaciante,530,40.11,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,ferry,bajada,creciente,530,23.0,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,ferry,bajada,vaciante,530,31.03,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,ferry,surcada,creciente,530,41.92,DATOS_DE_PRUEBA
+Yurimaguas,Iquitos,ferry,surcada,vaciante,530,44.58,DATOS_DE_PRUEBA
+Iquitos,Lagunas,lancha,bajada,creciente,320,31.35,DATOS_DE_PRUEBA
+Iquitos,Lagunas,lancha,bajada,vaciante,320,39.82,DATOS_DE_PRUEBA
+Iquitos,Lagunas,lancha,surcada,creciente,320,56.77,DATOS_DE_PRUEBA
+Iquitos,Lagunas,lancha,surcada,vaciante,320,57.7,DATOS_DE_PRUEBA
+Iquitos,Lagunas,rapido,bajada,creciente,320,13.67,DATOS_DE_PRUEBA
+Iquitos,Lagunas,rapido,bajada,vaciante,320,16.46,DATOS_DE_PRUEBA
+Iquitos,Lagunas,rapido,surcada,creciente,320,22.68,DATOS_DE_PRUEBA
+Iquitos,Lagunas,rapido,surcada,vaciante,320,23.46,DATOS_DE_PRUEBA
+Iquitos,Lagunas,ferry,bajada,creciente,320,15.3,DATOS_DE_PRUEBA
+Iquitos,Lagunas,ferry,bajada,vaciante,320,18.66,DATOS_DE_PRUEBA
+Iquitos,Lagunas,ferry,surcada,creciente,320,27.11,DATOS_DE_PRUEBA
+Iquitos,Lagunas,ferry,surcada,vaciante,320,28.52,DATOS_DE_PRUEBA
+Lagunas,Iquitos,lancha,bajada,creciente,320,33.9,DATOS_DE_PRUEBA
+Lagunas,Iquitos,lancha,bajada,vaciante,320,37.91,DATOS_DE_PRUEBA
+Lagunas,Iquitos,lancha,surcada,creciente,320,54.29,DATOS_DE_PRUEBA
+Lagunas,Iquitos,lancha,surcada,vaciante,320,54.65,DATOS_DE_PRUEBA
+Lagunas,Iquitos,rapido,bajada,creciente,320,14.18,DATOS_DE_PRUEBA
+Lagunas,Iquitos,rapido,bajada,vaciante,320,17.23,DATOS_DE_PRUEBA
+Lagunas,Iquitos,rapido,surcada,creciente,320,21.97,DATOS_DE_PRUEBA
+Lagunas,Iquitos,rapido,surcada,vaciante,320,27.11,DATOS_DE_PRUEBA
+Lagunas,Iquitos,ferry,bajada,creciente,320,15.78,DATOS_DE_PRUEBA
+Lagunas,Iquitos,ferry,bajada,vaciante,320,17.01,DATOS_DE_PRUEBA
+Lagunas,Iquitos,ferry,surcada,creciente,320,25.65,DATOS_DE_PRUEBA
+Lagunas,Iquitos,ferry,surcada,vaciante,320,26.86,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,lancha,bajada,creciente,270,27.33,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,lancha,bajada,vaciante,270,33.74,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,lancha,surcada,creciente,270,45.24,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,lancha,surcada,vaciante,270,44.14,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,rapido,bajada,creciente,270,11.19,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,rapido,bajada,vaciante,270,14.77,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,rapido,surcada,creciente,270,20.32,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,rapido,surcada,vaciante,270,22.78,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,ferry,bajada,creciente,270,14.03,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,ferry,bajada,vaciante,270,14.25,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,ferry,surcada,creciente,270,21.85,DATOS_DE_PRUEBA
+Iquitos,San Lorenzo,ferry,surcada,vaciante,270,21.09,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,lancha,bajada,creciente,270,29.31,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,lancha,bajada,vaciante,270,33.42,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,lancha,surcada,creciente,270,42.18,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,lancha,surcada,vaciante,270,53.0,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,rapido,bajada,creciente,270,12.14,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,rapido,bajada,vaciante,270,13.06,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,rapido,surcada,creciente,270,19.45,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,rapido,surcada,vaciante,270,20.3,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,ferry,bajada,creciente,270,13.05,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,ferry,bajada,vaciante,270,15.37,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,ferry,surcada,creciente,270,22.43,DATOS_DE_PRUEBA
+San Lorenzo,Iquitos,ferry,surcada,vaciante,270,21.61,DATOS_DE_PRUEBA
+Nauta,Requena,lancha,bajada,creciente,95,9.75,DATOS_DE_PRUEBA
+Nauta,Requena,lancha,bajada,vaciante,95,12.58,DATOS_DE_PRUEBA
+Nauta,Requena,lancha,surcada,creciente,95,15.06,DATOS_DE_PRUEBA
+Nauta,Requena,lancha,surcada,vaciante,95,17.26,DATOS_DE_PRUEBA
+Nauta,Requena,rapido,bajada,creciente,95,4.19,DATOS_DE_PRUEBA
+Nauta,Requena,rapido,bajada,vaciante,95,4.87,DATOS_DE_PRUEBA
+Nauta,Requena,rapido,surcada,creciente,95,6.95,DATOS_DE_PRUEBA
+Nauta,Requena,rapido,surcada,vaciante,95,7.42,DATOS_DE_PRUEBA
+Nauta,Requena,ferry,bajada,creciente,95,4.37,DATOS_DE_PRUEBA
+Nauta,Requena,ferry,bajada,vaciante,95,5.96,DATOS_DE_PRUEBA
+Nauta,Requena,ferry,surcada,creciente,95,7.7,DATOS_DE_PRUEBA
+Nauta,Requena,ferry,surcada,vaciante,95,8.06,DATOS_DE_PRUEBA
+Requena,Nauta,lancha,bajada,creciente,95,9.34,DATOS_DE_PRUEBA
+Requena,Nauta,lancha,bajada,vaciante,95,11.22,DATOS_DE_PRUEBA
+Requena,Nauta,lancha,surcada,creciente,95,16.51,DATOS_DE_PRUEBA
+Requena,Nauta,lancha,surcada,vaciante,95,16.99,DATOS_DE_PRUEBA
+Requena,Nauta,rapido,bajada,creciente,95,4.24,DATOS_DE_PRUEBA
+Requena,Nauta,rapido,bajada,vaciante,95,4.98,DATOS_DE_PRUEBA
+Requena,Nauta,rapido,surcada,creciente,95,6.94,DATOS_DE_PRUEBA
+Requena,Nauta,rapido,surcada,vaciante,95,7.35,DATOS_DE_PRUEBA
+Requena,Nauta,ferry,bajada,creciente,95,4.72,DATOS_DE_PRUEBA
+Requena,Nauta,ferry,bajada,vaciante,95,5.48,DATOS_DE_PRUEBA
+Requena,Nauta,ferry,surcada,creciente,95,7.71,DATOS_DE_PRUEBA
+Requena,Nauta,ferry,surcada,vaciante,95,8.37,DATOS_DE_PRUEBA
+Requena,Contamana,lancha,bajada,creciente,500,50.34,DATOS_DE_PRUEBA
+Requena,Contamana,lancha,bajada,vaciante,500,58.83,DATOS_DE_PRUEBA
+Requena,Contamana,lancha,surcada,creciente,500,78.86,DATOS_DE_PRUEBA
+Requena,Contamana,lancha,surcada,vaciante,500,87.0,DATOS_DE_PRUEBA
+Requena,Contamana,rapido,bajada,creciente,500,20.89,DATOS_DE_PRUEBA
+Requena,Contamana,rapido,bajada,vaciante,500,27.46,DATOS_DE_PRUEBA
+Requena,Contamana,rapido,surcada,creciente,500,35.48,DATOS_DE_PRUEBA
+Requena,Contamana,rapido,surcada,vaciante,500,41.61,DATOS_DE_PRUEBA
+Requena,Contamana,ferry,bajada,creciente,500,26.5,DATOS_DE_PRUEBA
+Requena,Contamana,ferry,bajada,vaciante,500,29.1,DATOS_DE_PRUEBA
+Requena,Contamana,ferry,surcada,creciente,500,36.39,DATOS_DE_PRUEBA
+Requena,Contamana,ferry,surcada,vaciante,500,42.02,DATOS_DE_PRUEBA
+Contamana,Requena,lancha,bajada,creciente,500,50.44,DATOS_DE_PRUEBA
+Contamana,Requena,lancha,bajada,vaciante,500,57.1,DATOS_DE_PRUEBA
+Contamana,Requena,lancha,surcada,creciente,500,81.41,DATOS_DE_PRUEBA
+Contamana,Requena,lancha,surcada,vaciante,500,91.16,DATOS_DE_PRUEBA
+Contamana,Requena,rapido,bajada,creciente,500,21.4,DATOS_DE_PRUEBA
+Contamana,Requena,rapido,bajada,vaciante,500,25.51,DATOS_DE_PRUEBA
+Contamana,Requena,rapido,surcada,creciente,500,34.34,DATOS_DE_PRUEBA
+Contamana,Requena,rapido,surcada,vaciante,500,41.99,DATOS_DE_PRUEBA
+Contamana,Requena,ferry,bajada,creciente,500,23.87,DATOS_DE_PRUEBA
+Contamana,Requena,ferry,bajada,vaciante,500,27.98,DATOS_DE_PRUEBA
+Contamana,Requena,ferry,surcada,creciente,500,38.46,DATOS_DE_PRUEBA
+Contamana,Requena,ferry,surcada,vaciante,500,44.59,DATOS_DE_PRUEBA
+Contamana,Pucallpa,lancha,bajada,creciente,450,44.14,DATOS_DE_PRUEBA
+Contamana,Pucallpa,lancha,bajada,vaciante,450,56.27,DATOS_DE_PRUEBA
+Contamana,Pucallpa,lancha,surcada,creciente,450,76.53,DATOS_DE_PRUEBA
+Contamana,Pucallpa,lancha,surcada,vaciante,450,83.73,DATOS_DE_PRUEBA
+Contamana,Pucallpa,rapido,bajada,creciente,450,20.91,DATOS_DE_PRUEBA
+Contamana,Pucallpa,rapido,bajada,vaciante,450,23.2,DATOS_DE_PRUEBA
+Contamana,Pucallpa,rapido,surcada,creciente,450,33.63,DATOS_DE_PRUEBA
+Contamana,Pucallpa,rapido,surcada,vaciante,450,33.73,DATOS_DE_PRUEBA
+Contamana,Pucallpa,ferry,bajada,creciente,450,21.25,DATOS_DE_PRUEBA
+Contamana,Pucallpa,ferry,bajada,vaciante,450,27.57,DATOS_DE_PRUEBA
+Contamana,Pucallpa,ferry,surcada,creciente,450,36.5,DATOS_DE_PRUEBA
+Contamana,Pucallpa,ferry,surcada,vaciante,450,38.48,DATOS_DE_PRUEBA
+Pucallpa,Contamana,lancha,bajada,creciente,450,43.1,DATOS_DE_PRUEBA
+Pucallpa,Contamana,lancha,bajada,vaciante,450,56.47,DATOS_DE_PRUEBA
+Pucallpa,Contamana,lancha,surcada,creciente,450,72.0,DATOS_DE_PRUEBA
+Pucallpa,Contamana,lancha,surcada,vaciante,450,77.63,DATOS_DE_PRUEBA
+Pucallpa,Contamana,rapido,bajada,creciente,450,19.09,DATOS_DE_PRUEBA
+Pucallpa,Contamana,rapido,bajada,vaciante,450,24.05,DATOS_DE_PRUEBA
+Pucallpa,Contamana,rapido,surcada,creciente,450,28.95,DATOS_DE_PRUEBA
+Pucallpa,Contamana,rapido,surcada,vaciante,450,35.54,DATOS_DE_PRUEBA
+Pucallpa,Contamana,ferry,bajada,creciente,450,21.8,DATOS_DE_PRUEBA
+Pucallpa,Contamana,ferry,bajada,vaciante,450,25.47,DATOS_DE_PRUEBA
+Pucallpa,Contamana,ferry,surcada,creciente,450,36.84,DATOS_DE_PRUEBA
+Pucallpa,Contamana,ferry,surcada,vaciante,450,39.53,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,lancha,bajada,creciente,210,20.68,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,lancha,bajada,vaciante,210,24.93,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,lancha,surcada,creciente,210,35.66,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,lancha,surcada,vaciante,210,35.22,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,rapido,bajada,creciente,210,9.04,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,rapido,bajada,vaciante,210,10.78,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,rapido,surcada,creciente,210,14.98,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,rapido,surcada,vaciante,210,16.48,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,ferry,bajada,creciente,210,10.11,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,ferry,bajada,vaciante,210,12.83,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,ferry,surcada,creciente,210,16.6,DATOS_DE_PRUEBA
+Yurimaguas,Lagunas,ferry,surcada,vaciante,210,17.7,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,lancha,bajada,creciente,210,20.1,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,lancha,bajada,vaciante,210,26.54,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,lancha,surcada,creciente,210,35.4,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,lancha,surcada,vaciante,210,40.27,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,rapido,bajada,creciente,210,8.87,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,rapido,bajada,vaciante,210,11.11,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,rapido,surcada,creciente,210,14.89,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,rapido,surcada,vaciante,210,16.26,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,ferry,bajada,creciente,210,10.1,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,ferry,bajada,vaciante,210,11.27,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,ferry,surcada,creciente,210,17.04,DATOS_DE_PRUEBA
+Lagunas,Yurimaguas,ferry,surcada,vaciante,210,18.48,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,lancha,bajada,creciente,130,13.83,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,lancha,bajada,vaciante,130,17.52,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,lancha,surcada,creciente,130,21.1,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,lancha,surcada,vaciante,130,23.36,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,rapido,bajada,creciente,130,5.68,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,rapido,bajada,vaciante,130,7.47,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,rapido,surcada,creciente,130,8.52,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,rapido,surcada,vaciante,130,10.33,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,ferry,bajada,creciente,130,5.84,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,ferry,bajada,vaciante,130,6.68,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,ferry,surcada,creciente,130,9.24,DATOS_DE_PRUEBA
+Caballococha,Santa Rosa,ferry,surcada,vaciante,130,10.42,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,lancha,bajada,creciente,130,13.79,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,lancha,bajada,vaciante,130,15.29,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,lancha,surcada,creciente,130,21.19,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,lancha,surcada,vaciante,130,22.17,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,rapido,bajada,creciente,130,5.84,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,rapido,bajada,vaciante,130,6.53,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,rapido,surcada,creciente,130,9.79,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,rapido,surcada,vaciante,130,9.65,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,ferry,bajada,creciente,130,6.03,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,ferry,bajada,vaciante,130,7.6,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,ferry,surcada,creciente,130,10.18,DATOS_DE_PRUEBA
+Santa Rosa,Caballococha,ferry,surcada,vaciante,130,11.83,DATOS_DE_PRUEBA
+Pevas,Caballococha,lancha,bajada,creciente,160,16.28,DATOS_DE_PRUEBA
+Pevas,Caballococha,lancha,bajada,vaciante,160,18.52,DATOS_DE_PRUEBA
+Pevas,Caballococha,lancha,surcada,creciente,160,25.68,DATOS_DE_PRUEBA
+Pevas,Caballococha,lancha,surcada,vaciante,160,28.06,DATOS_DE_PRUEBA
+Pevas,Caballococha,rapido,bajada,creciente,160,7.22,DATOS_DE_PRUEBA
+Pevas,Caballococha,rapido,bajada,vaciante,160,8.6,DATOS_DE_PRUEBA
+Pevas,Caballococha,rapido,surcada,creciente,160,11.32,DATOS_DE_PRUEBA
+Pevas,Caballococha,rapido,surcada,vaciante,160,12.92,DATOS_DE_PRUEBA
+Pevas,Caballococha,ferry,bajada,creciente,160,7.51,DATOS_DE_PRUEBA
+Pevas,Caballococha,ferry,bajada,vaciante,160,9.25,DATOS_DE_PRUEBA
+Pevas,Caballococha,ferry,surcada,creciente,160,12.62,DATOS_DE_PRUEBA
+Pevas,Caballococha,ferry,surcada,vaciante,160,14.62,DATOS_DE_PRUEBA
+Caballococha,Pevas,lancha,bajada,creciente,160,16.12,DATOS_DE_PRUEBA
+Caballococha,Pevas,lancha,bajada,vaciante,160,19.27,DATOS_DE_PRUEBA
+Caballococha,Pevas,lancha,surcada,creciente,160,25.11,DATOS_DE_PRUEBA
+Caballococha,Pevas,lancha,surcada,vaciante,160,29.69,DATOS_DE_PRUEBA
+Caballococha,Pevas,rapido,bajada,creciente,160,6.81,DATOS_DE_PRUEBA
+Caballococha,Pevas,rapido,bajada,vaciante,160,8.59,DATOS_DE_PRUEBA
+Caballococha,Pevas,rapido,surcada,creciente,160,10.4,DATOS_DE_PRUEBA
+Caballococha,Pevas,rapido,surcada,vaciante,160,13.02,DATOS_DE_PRUEBA
+Caballococha,Pevas,ferry,bajada,creciente,160,7.23,DATOS_DE_PRUEBA
+Caballococha,Pevas,ferry,bajada,vaciante,160,8.98,DATOS_DE_PRUEBA
+Caballococha,Pevas,ferry,surcada,creciente,160,13.11,DATOS_DE_PRUEBA
+Caballococha,Pevas,ferry,surcada,vaciante,160,12.86,DATOS_DE_PRUEBA
