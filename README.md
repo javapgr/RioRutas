@@ -132,7 +132,7 @@ Respuesta real del modelo de prueba (`200`):
 }
 ```
 
-Un cuerpo inválido responde `400` y nombra el campo. Esta petición omite el destino, usa un tipo y un sentido que no existen y una distancia menor que 1:
+Al ser inválido nos responde `400` y obviamente nombra el campo. Esta petición omite el destino, al usar un tipo y un sentido que no existen ademas que la distancia es menor que 1:
 
 ```json
 {
@@ -211,15 +211,15 @@ La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El grá
             └── metadata.json
 ```
 
-## Preguntas de sustentación
+## Preguntas
 
 **¿Qué significa una MAE de unos 1,5 h para un pasajero?**
 
-La llegada estimada suele equivocarse en alrededor de una hora y media. Conviene salir con ese margen: la cifra orienta el viaje y no es un horario exacto.
+La llegada estimada suele equivocarse en alrededor de una hora y media. Conviene salir con ese margen: la cifra orienta el viaje eso quiere decir que no es un horario exacto.
 
 **¿Por qué el preprocesador se guarda aparte y no se vuelve a entrenar en Django?**
 
-En el entrenamiento aprendió las categorías del one-hot y la media y la desviación de la distancia. Django solo aplica esa misma transformación a cada consulta. Ajustarlo de nuevo con una fila cambiaría la escala y la red recibiría números distintos de los que vio al entrenar.
+En el entrenamiento aprendió las categorías del one-hot y la media y la desviación de la distancia. en  Django solo aplica esa misma transformación a cada consulta. Es decir debemos ajustarlo de nuevo con una fila si cambiará de escala y la red recibiría números distintos de los que vio al entrenar.
 
 **¿Qué pasa si alguien pide una ruta que no estaba en el entrenamiento?**
 
