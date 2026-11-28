@@ -10,13 +10,13 @@
 
 Estima cuántas horas dura un viaje fluvial en Loreto según el origen, el destino, la embarcación, el sentido y la temporada.
 
-## 🖼️ Captura
+## Captura
 
 Página «Estimar tiempo» con el modelo de prueba: Iquitos → Nauta, lancha, bajada, creciente, 120 km.
 
 ![Estimación de Iquitos a Nauta: aproximadamente 11.2 h, con un error medio de 1.48 h](docs/img/estimar-tiempo.png)
 
-## 👥 Equipo y curso
+## Equipo y curso
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Página «Estimar tiempo» con el modelo de prueba: Iquitos → Nauta, lancha, b
 | Docente | Ing. Mtro. Christian Arévalo Jesús |
 | Autor | Danilo Said Bardales Panduro |
 
-## 🧭 Arquitectura
+## Arquitectura
 
 El entrenamiento ocurre una vez. Django carga los artefactos y responde cada consulta sin volver a entrenar. La API de predicción es un servicio aparte del CRUD.
 
@@ -39,7 +39,7 @@ flowchart LR
   api --> react[React · Estimar tiempo]
 ```
 
-## 🧰 Stack
+## Stack
 
 | Capa | Tecnología |
 |---|---|
@@ -49,7 +49,7 @@ flowchart LR
 | Frontend | React 19 y Vite 7, en `http://localhost:5173`. |
 | Modelo de prueba | TensorFlow 2.21.0, Keras 3.15.1, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.1 y joblib 1.6.0. |
 
-## 💻 Instalación y ejecución en Windows
+## Instalación y ejecución en Windows
 
 Hace falta Python 3.12 y Node.js compatible con Vite 7. Para entrenar con viajes reales hace falta acceso a MySQL y a esos registros. Abre dos terminales desde la raíz del proyecto.
 
@@ -94,7 +94,7 @@ El repositorio ya incluye `ml/viajes.csv` (columna `fuente = DATOS_DE_PRUEBA`) y
 
 Si los artefactos no están, la API puede devolver un tiempo publicado para una ruta y embarcación conocidas. Ese valor no se ajusta por la distancia, el sentido ni la temporada. En otras combinaciones responde una estimación referencial con una velocidad supuesta. Eso no es una predicción entrenada.
 
-## 🔌 API
+## API
 
 | Método | Ruta | Descripción |
 |---|---|---|
@@ -155,7 +155,7 @@ Un cuerpo inválido responde `400` y nombra el campo. Esta petición omite el de
 
 Los valores admitidos son `lancha`, `rapido` o `ferry`; `surcada` o `bajada`; `creciente` o `vaciante`. La distancia va de 1 a 3000 km.
 
-## 📊 Resultados del modelo
+## Resultados del modelo
 
 Cifras del modelo de prueba entrenado con `ml/viajes.csv` (`fuente = DATOS_DE_PRUEBA`). En `metadata.json` el MAE del modelo es 1,4773 h y el de la base 18,3249 h; la tabla los muestra redondeados. Se reemplazan con los resultados de Colab cuando el equipo entrene con los viajes de MySQL.
 
@@ -174,7 +174,7 @@ La base predice siempre el promedio de las duraciones de entrenamiento. La red e
 
 La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El gráfico de dispersión usa el modelo guardado en el repositorio, sobre las filas de prueba.
 
-## 📁 Estructura de carpetas
+## Estructura de carpetas
 
 ```text
 .
@@ -211,7 +211,7 @@ La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El grá
             └── metadata.json
 ```
 
-## 🎤 Preguntas de sustentación
+## Preguntas de sustentación
 
 **¿Qué significa una MAE de unos 1,5 h para un pasajero?**
 
@@ -225,7 +225,7 @@ En el entrenamiento aprendió las categorías del one-hot y la media y la desvia
 
 El `OneHotEncoder` usa `handle_unknown="ignore"`: una categoría nueva no rompe la transformación; sus columnas quedan en cero. La estimación se apoya entonces en la distancia y en el resto de variables, y es menos confiable. Además, si el par origen–destino no figura en `rutas_entrenamiento` de `metadata.json`, la API responde 400.
 
-## 🤖 Declaración de uso de IA
+## Declaración de uso de IA
 
 - Herramienta(s): GitHub Copilot (versión gratuita).
 - Para qué la usamos (pasos concretos): Le pedimos que generara y ajustara el código de la API Django de predicción, la página React «Estimar tiempo», el cuaderno de entrenamiento, el script de datos de prueba, las pruebas, los pines de `requirements.txt` y la redacción de este README. Con esa ayuda implementamos la carga de rutas desde la API, mejoramos la interfaz, escribimos las pruebas y preparamos la documentación.
