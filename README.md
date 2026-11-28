@@ -6,7 +6,7 @@ Aplicación para consultar estimaciones de duración de viajes fluviales. El fro
 
 - `frontend/`: formulario web para seleccionar ruta y consultar una estimación.
 - `riorutas-ml/`: API Django y lógica de predicción.
-- `ml/`: consulta de exportación, cuaderno de entrenamiento y documentación de solicitud de datos.
+- `ml/`: consulta de exportación, migración, semilla de prueba, cuaderno y solicitud de datos.
 
 ## Requisitos
 
@@ -62,15 +62,28 @@ Ejemplo de solicitud:
 
 Si todavía no se instalaron los artefactos del modelo, la API puede usar un tiempo publicado para una combinación conocida de ruta y embarcación. Ese valor no se ajusta por la distancia ingresada, sentido ni temporada. Para otras combinaciones responde una estimación referencial basada en una velocidad supuesta; no debe interpretarse como una predicción entrenada.
 
+Con el modelo de prueba incluido, la misma petición responde así (la primera llamada tarda unos segundos porque carga el modelo; las siguientes usan la caché):
+
+```json
+{
+  "horas_estimadas": 11.2,
+  "mae_horas": 1.4773,
+  "version_modelo": "1.0"
+}
+```
+
+En la página, con el formato `es-PE`, eso se muestra como «≈ 11,2 h» y el margen de 1,4773 h queda en «1,48 h». Un cuerpo inválido (tipo de embarcación fuera de `lancha`, `rapido` o `ferry`, distancia fuera de 1 a 3000, o un campo ausente) responde `400` y el JSON nombra el campo que falló.
+
 ## Entrenamiento del modelo
 
-1. Revisa y adapta `ml/exportar.sql` al esquema autorizado de MySQL. Exporta únicamente los campos necesarios para el entrenamiento como `viajes.csv`; no incluyas nombres de pasajeros ni otros datos personales.
-2. Ejecuta `ml/S05_T07_Entrenamiento_Equipo.ipynb` en Colab con el CSV real. El cuaderno requiere al menos 300 filas válidas y solo exporta el modelo si su MAE de prueba es menor que la MAE de la predicción base.
-3. Descarga `riorutas-artefactos.zip` generado por el cuaderno y extrae sus archivos en `riorutas-ml/prediccion/modelos/`.
-4. Instala las dependencias con versiones fijadas que el cuaderno genera en `requirements.txt`. Es importante conservar las mismas versiones de TensorFlow, Keras, scikit-learn, NumPy y pandas usadas durante el entrenamiento.
-5. Reinicia Django. Al estar presentes `modelo_tiempo.keras`, `preprocesador.joblib` y `metadata.json`, la API cargará el modelo y `/api/rutas/` ofrecerá las rutas incluidas en sus datos de entrenamiento.
+1. Revisa y adapta `ml/exportar.sql` al esquema autorizado de MySQL. Si `viaje` no tiene `sentido` ni `temporada`, ejecuta antes `ml/migracion_sentido_temporada.sql`. Exporta únicamente los campos necesarios para el entrenamiento como `viajes.csv`; no incluyas nombres de pasajeros ni otros datos personales.
+2. Si todavía no hay 300 viajes reales, `python ml/generar_viajes_prueba.py` regenera `ml/viajes.csv` y `ml/semilla_viajes_prueba.sql`. Esas filas llevan `fuente = DATOS_DE_PRUEBA` y no sustituyen la exportación de MySQL. El SQL de semilla solo debe correrse en una base de ensayo.
+3. Ejecuta `ml/S05_T07_Entrenamiento_Equipo.ipynb` en Colab con el CSV real. El cuaderno requiere al menos 300 filas válidas y solo exporta el modelo si su MAE de prueba es menor que la MAE de la predicción base.
+4. Descarga `riorutas-artefactos.zip` generado por el cuaderno y extrae sus archivos en `riorutas-ml/prediccion/modelos/`, reemplazando el modelo de prueba.
+5. Instala las dependencias con versiones fijadas que el cuaderno genera en `requirements.txt`. Es importante conservar las mismas versiones de TensorFlow, Keras, scikit-learn, NumPy y pandas usadas durante el entrenamiento.
+6. Reinicia Django. Al estar presentes `modelo_tiempo.keras`, `preprocesador.joblib` y `metadata.json`, la API cargará el modelo y `/api/rutas/` ofrecerá las rutas incluidas en sus datos de entrenamiento.
 
-El CSV y los artefactos generados no se incluyen en el repositorio. Se mantienen fuera de Git porque pueden ser voluminosos o contener datos cuyo uso y publicación deben revisarse.
+El repositorio incluye un `ml/viajes.csv` de prueba (480 filas) y los tres artefactos entrenados con ese archivo, para que `POST /api/predecir/` responda antes de tener la exportación real. Hay que reemplazarlos con el CSV de MySQL y la salida de Colab. No publiques datos personales.
 
 ## Pruebas y compilación
 
@@ -84,18 +97,28 @@ npm run build
 
 ## Resultados del entrenamiento
 
-Los valores deben completarse después de ejecutar el cuaderno con datos reales. No se han rellenado métricas porque todavía no hay un dataset ni artefactos de entrenamiento en el repositorio.
+Cifras del modelo de **prueba** incluido en el repositorio (misma red del cuaderno, `ml/viajes.csv` con `fuente = DATOS_DE_PRUEBA`, semilla 42). No son la nota: el equipo debe volver a llenar esta tabla después de Colab con los viajes de MySQL.
 
-| Métrica | Resultado |
+| Métrica | Resultado con datos de prueba |
 |---|---|
-| Viajes válidos | Pendiente de ejecución del cuaderno |
-| MAE del modelo | Pendiente de ejecución del cuaderno |
-| MAE de la línea base | Pendiente de ejecución del cuaderno |
-| ¿La MAE del modelo es menor que la base? | Pendiente de verificación |
+| Viajes válidos | 480 |
+| MAE del modelo | 1,4773 h |
+| MAE de la línea base | 18,3249 h |
+| ¿La MAE del modelo es menor que la base? | Sí (1,4773 < 18,3249) |
+
+## Pendiente del equipo
+
+- Exportar el `viajes.csv` real con `ml/exportar.sql` (y la migración, si hace falta).
+- Correr el cuaderno en Colab, comprobar que el MAE del modelo siga bajo el de la base y sustituir los tres artefactos y los pines de `requirements.txt`.
+- Grabar el video de máximo 3 minutos: `S#_T07_Video_<Apellidos>.mp4` (Colab con las dos MAE, Postman y dos estimaciones en React, una surcada y otra bajada).
+- Completar la declaración de abajo con lo que de verdad se usó.
 
 ## Declaración de uso de IA
 
-- **Herramienta:** Copilot en VS Code.
-- **Uso:** apoyo para implementar la carga de rutas desde la API, mejorar la interfaz, escribir pruebas y preparar esta documentación.
-- **Verificación:** pruebas de Django, compilación del frontend y una comprobación manual de la estimación desde el navegador.
-- **Revisión del equipo:** revisar el código, los datos, las métricas y esta declaración antes de entregar; completar cualquier uso adicional de IA que corresponda.
+- Herramienta(s): Copilot en VS Code. Si también usaron Cursor u otra herramienta, agréguenla aquí.
+- Para qué la usamos (pasos concretos): apoyo para implementar la carga de rutas desde la API, mejorar la interfaz, escribir pruebas y preparar esta documentación.
+- Qué parte del código o del texto vino de la IA:
+- Cómo verificamos que funcionaba: pruebas de Django, compilación del frontend y una comprobación manual de la estimación desde el navegador.
+- Qué cambiamos de lo que propuso:
+
+Revisión del equipo: revisar el código, los datos, las métricas y esta declaración antes de entregar; completar cualquier uso adicional de IA que corresponda. No dejen los campos vacíos.
