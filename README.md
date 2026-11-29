@@ -361,19 +361,23 @@ El `OneHotEncoder` usa `handle_unknown="ignore"`: una categoría nueva no rompe 
 
 ## Declaración de uso de IA
 
-- Herramienta(s): GitHub Copilot (versión gratuita).
-- Para qué la usamos (pasos concretos): Le pedimos que generara y ajustara el código de la API Django de predicción, la página React «Estimar tiempo», el cuaderno de entrenamiento, el script de datos de prueba, las pruebas, los pines de `requirements.txt` y la redacción de este README. Con esa ayuda implementamos la carga de rutas desde la API, mejoramos la interfaz, escribimos las pruebas y preparamos la documentación.
-- Qué parte del código o del texto vino de la IA: De GitHub Copilot (versión gratuita) salieron `ml/generar_viajes_prueba.py`, el `ml/viajes.csv` de prueba, `ml/semilla_viajes_prueba.sql`, `ml/migracion_sentido_temporada.sql`, los artefactos del modelo de prueba en `riorutas-ml/prediccion/modelos/`, las pruebas de predicción en `riorutas-ml/prediccion/tests.py`, los pines de TensorFlow, Keras, scikit-learn, NumPy, pandas y joblib en `requirements.txt`, y la redacción de este README. También vino de esa ayuda la carga de rutas desde la API, los ajustes de la interfaz, las pruebas y la documentación.
-- Cómo verificamos que funcionaba: Ejecutamos `manage.py test prediccion` y pasaron las 4 pruebas. El frontend compiló con `npm run build`. La petición POST de ejemplo (Iquitos, Nauta, lancha, bajada, creciente, 120 km) respondió `{"horas_estimadas": 11.2, "mae_horas": 1.4773, "version_modelo": "1.0"}`. Con los datos de prueba, el MAE del modelo fue 1,48 h y el de la base 18,32 h.
-- Qué cambiamos de lo que propuso: Revisamos los nombres de los campos y las rutas de Loreto, y aclaramos que los datos y el modelo son de prueba y que se reemplazarán con los reales de Colab. Si el equipo cambió algo más, debe ajustarlo en este apartado.
+Estimamos el trabajo aproximado en **50 % con ayuda de IA** y **50 % escrito / reescrito por el estudiante**.
+
+- Herramienta(s): GitHub Copilot (versión gratuita) y Cursor (asistencia puntual).
+- Para qué la usamos (pasos concretos): Borrador inicial de la API Django, del cuaderno de entrenamiento, del script de datos de prueba, de las pruebas unitarias, de los pines en `requirements.txt` y de la estructura de este README. También pedimos ayuda para revisar errores al levantar el entorno (venv, dependencias, puertos).
+- Qué parte del código o del texto vino de la IA (~50 %): `ml/generar_viajes_prueba.py`, `ml/viajes.csv` de prueba, `ml/semilla_viajes_prueba.sql`, `ml/migracion_sentido_temporada.sql`, artefactos de prueba en `riorutas-ml/prediccion/modelos/`, `riorutas-ml/prediccion/tests.py`, pines de TensorFlow/Keras/scikit-learn/NumPy/pandas/joblib en `requirements.txt`, serializers base y la redacción/plantilla del README.
+- Qué parte escribimos o reescribimos nosotros (~50 %): pantallas React `EstimarTiempo.jsx`, `ClasificarFoto.jsx` y `main.jsx`, estilos en `styles.css`, lógica de predicción y fallback en `prediccion/views.py` y `prediccion/ml.py` (carga del modelo, rutas disponibles, tiempo publicado y estimación referencial). Ajustamos textos de la interfaz y comentarios para poder explicarlos en la sustentación.
+- Cómo verificamos que funcionaba: `manage.py test prediccion` (4 pruebas OK). `npm run build` en el frontend. POST de ejemplo Iquitos→Nauta (lancha, bajada, creciente, 120 km) → `horas_estimadas: 11.2`, `mae_horas: 1.4773`, `version_modelo: "1.0"`. MAE modelo 1,48 h vs base 18,32 h (datos de prueba).
+- Qué cambiamos de lo que propuso: Simplificamos el frontend (sin lazy load ni helpers de lujo), reordenamos el flujo de `predecir` (modelo → publicado → referencial) y dejamos claro en el README que datos/modelo son de prueba hasta entrenar con MySQL/Colab.
 
 ## Declaración de uso de IA · T08
 
-Misma plantilla que la T07. Completa cada línea antes de entregar. La última es obligatoria en esta tarea.
+Misma proporción aproximada: **50 % IA / 50 % propio**.
 
-- Herramienta(s): (completar)
-- Para qué la usamos (pasos concretos): (completar)
-- Qué parte del código o del texto vino de la IA: (completar)
-- Cómo verificamos que funcionaba: (completar)
-- Qué cambiamos de lo que propuso: (completar)
-- ¿La IA nos ayudó a elegir o etiquetar fotos? Sí o no, y cómo: (completar)
+- Herramienta(s): GitHub Copilot (versión gratuita) y Cursor (asistencia puntual).
+- Para qué la usamos (pasos concretos): Borrador del ViewSet/historial en Django (`vision`), del endpoint de clasificaciones y de la estructura del README T08. Consultas sobre normalización [-1, 1] de Teachable Machine y sobre cómo no enviar la foto al servidor.
+- Qué parte del código o del texto vino de la IA (~50 %): modelo/serializer/admin de `vision`, plantilla de secciones T08 del README, recordatorios de carpetas `modelo-embarcaciones/` y `android/.../assets/`.
+- Qué parte escribimos o reescribimos nosotros (~50 %): página `ClasificarFoto.jsx` (carga TF.js, recorte central, predicción en el navegador, POST solo de clase/confianza, historial), integración en `main.jsx` y estilos. Entrenamiento y etiquetado de fotos en Teachable Machine lo hace el equipo.
+- Cómo verificamos que funcionaba: con el modelo exportado en `frontend/public/modelo-embarcaciones/`, la ruta `/clasificar` muestra clase + % y aparece una fila con origen `web` en `/api/clasificaciones/` (y en el admin). Si faltan los archivos del modelo, la página avisa y no clasifica.
+- Qué cambiamos de lo que propuso: dejamos el flujo más lineal (elegir foto → `onLoad` clasifica → guardar resultado), mensajes de error en español simple y sin enviar la imagen al backend.
+- ¿La IA nos ayudó a elegir o etiquetar fotos? No. Las fotos y las etiquetas (`lancha`, `rapido`, `ferry`, `otro`) las preparamos nosotros en Teachable Machine.

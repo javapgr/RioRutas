@@ -1,197 +1,214 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as tf from "@tensorflow/tfjs";
 
-const RUTA = "/modelo-embarcaciones/";
+const MODELO_URL = "/modelo-embarcaciones/";
 const API = (import.meta.env.VITE_ML_URL || "http://localhost:8000").replace(/\/$/, "");
-const NOMBRES = { lancha: "Lancha", rapido: "Rápido", ferry: "Ferry", otro: "Otro" };
-const CLASES = Object.keys(NOMBRES);
 
-function nombreVisible(tipo) {
+const NOMBRES = {
+  lancha: "Lancha",
+  rapido: "Rapido",
+  ferry: "Ferry",
+  otro: "Otro",
+};
+
+function etiquetaBonita(tipo) {
   return NOMBRES[tipo] || tipo;
-}
-
-async function leerJson(ruta, nombre) {
-  const respuesta = await fetch(ruta);
-  const tipo = respuesta.headers.get("content-type") || "";
-  const texto = await respuesta.text();
-  if (!respuesta.ok || texto.trim().startsWith("<") || !tipo.includes("json")) {
-    throw new Error(`No está ${nombre}.`);
-  }
-  try {
-    return JSON.parse(texto);
-  } catch {
-    throw new Error(`${nombre} no es un JSON válido.`);
-  }
-}
-
-function mensajeError(datos) {
-  if (!datos || typeof datos !== "object") return "No se pudo guardar la clasificación.";
-  if (typeof datos.detail === "string") return datos.detail;
-  return Object.entries(datos).map(([campo, mensaje]) =>
-    `${campo}: ${[].concat(mensaje).join(" ")}`
-  ).join(". ");
 }
 
 export default function ClasificarFoto() {
   const [modelo, setModelo] = useState(null);
-  const [etiquetas, setEtiquetas] = useState([]);
-  const [foto, setFoto] = useState(null);
+  const [labels, setLabels] = useState([]);
+  const [preview, setPreview] = useState(null);
   const [resultado, setResultado] = useState(null);
   const [historial, setHistorial] = useState([]);
-  const [errorModelo, setErrorModelo] = useState("");
   const [error, setError] = useState("");
-  const [errorHistorial, setErrorHistorial] = useState("");
-  const [clasificando, setClasificando] = useState(false);
-  const img = useRef(null);
-  const fotoAnterior = useRef(null);
+  const [msgModelo, setMsgModelo] = useState("");
+  const [trabajando, setTrabajando] = useState(false);
 
-  async function cargarHistorial() {
+  const imgRef = useRef(null);
+  const urlVieja = useRef(null);
+
+  async function traerHistorial() {
     try {
-      const respuesta = await fetch(`${API}/api/clasificaciones/`);
-      const datos = await respuesta.json().catch(() => null);
-      if (!respuesta.ok || !Array.isArray(datos)) {
-        throw new Error(datos ? mensajeError(datos) : "No se pudo leer el historial.");
+      const res = await fetch(API + "/api/clasificaciones/");
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data)) {
+        setError("No se pudo leer el historial");
+        return;
       }
-      setHistorial(datos.slice(0, 5));
-      setErrorHistorial("");
-    } catch (fallo) {
-      setErrorHistorial(fallo instanceof TypeError
-        ? "No se pudo cargar el historial. Verifica que la API esté activa."
-        : fallo.message);
+      // solo muestro  5  recientes
+      setHistorial(data.slice(0, 5));
+    } catch (e) {
+      setError("API apagada? No cargue el historial.");
     }
   }
 
+  //  modelo + historial al entrar
   useEffect(() => {
-    let activo = true;
+    let vivo = true;
 
-    async function cargarModelo() {
+    async function iniciar() {
       try {
-        const meta = await leerJson(RUTA + "metadata.json", "metadata.json");
-        if (!Array.isArray(meta.labels) || meta.labels.length === 0) {
-          throw new Error("metadata.json no trae etiquetas.");
+        const metaRes = await fetch(MODELO_URL + "metadata.json");
+        const metaTxt = await metaRes.text();
+        if (!metaRes.ok || metaTxt.trim().startsWith("<")) {
+          throw new Error("falta metadata");
         }
-        const red = await tf.loadLayersModel(RUTA + "model.json");
-        if (!activo) {
+        const meta = JSON.parse(metaTxt);
+        if (!meta.labels || meta.labels.length === 0) {
+          throw new Error("metadata sin labels");
+        }
+
+        const red = await tf.loadLayersModel(MODELO_URL + "model.json");
+        if (!vivo) {
           red.dispose();
           return;
         }
         setModelo(red);
-        setEtiquetas(meta.labels);
-      } catch (fallo) {
-        if (!activo) return;
-        const crudo = fallo instanceof Error ? fallo.message : "";
-        const ausente = /doctype|not valid JSON|404|Failed to fetch|No está/i.test(crudo);
-        setErrorModelo(
-          "No se encontró el modelo de embarcaciones. Copia model.json, metadata.json y weights.bin en frontend/public/modelo-embarcaciones/ y vuelve a cargar la página."
-          + (ausente || !crudo ? "" : ` (${crudo})`)
-        );
+        setLabels(meta.labels);
+      } catch (e) {
+        if (vivo) {
+          setMsgModelo(
+            "Falta el modelo. Copia model.json, metadata.json y weights.bin en frontend/public/modelo-embarcaciones/"
+          );
+        }
       }
     }
 
-    cargarModelo();
-    cargarHistorial();
+    iniciar();
+    traerHistorial();
+
     return () => {
-      activo = false;
+      vivo = false;
     };
   }, []);
 
-  useEffect(() => () => {
-    if (fotoAnterior.current) URL.revokeObjectURL(fotoAnterior.current);
+  // limpieza de objectURL al salir
+  useEffect(() => {
+    return () => {
+      if (urlVieja.current) URL.revokeObjectURL(urlVieja.current);
+    };
   }, []);
 
-  async function clasificar() {
-    if (!modelo || !img.current || etiquetas.length === 0) return;
-    setError("");
-    setClasificando(true);
-    let salida;
-    try {
-      salida = tf.tidy(() => {
-        const t = tf.browser.fromPixels(img.current);
-        const [h, w] = t.shape;
-        const s = Math.min(h, w); 
-        const cuadro = t.slice(
-          [Math.floor((h - s) / 2), Math.floor((w - s) / 2), 0],
-          [s, s, 3],
-        );
-        const x = tf.image.resizeBilinear(cuadro, [224, 224]).toFloat().div(127.5).sub(1).expandDims(0);
-        return modelo.predict(x);
-      });
-      const probs = Array.from(await salida.data());
-      const i = probs.indexOf(Math.max(...probs));
-      const tipo = etiquetas[i];
-      if (!tipo) throw new Error("El modelo no devolvió una clase reconocible.");
-      const nuevo = { tipo, confianza: probs[i], origen: "web" };
-      setResultado(nuevo);
-      const respuesta = await fetch(`${API}/api/clasificaciones/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(nuevo),
-      });
-      if (!respuesta.ok) {
-        const detalle = await respuesta.json().catch(() => null);
-        throw new Error(detalle ? mensajeError(detalle) : `No se guardó la clasificación (HTTP ${respuesta.status}).`);
-      }
-      await cargarHistorial();
-    } catch (fallo) {
-      setError(fallo instanceof TypeError
-        ? "No se pudo conectar con la API para guardar el resultado. La foto no salió de este navegador."
-        : fallo.message);
-    } finally {
-      salida?.dispose();
-      setClasificando(false);
-    }
-  }
+  function onElegirFoto(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
 
-  function elegirFoto(evento) {
-    const archivo = evento.target.files?.[0];
-    if (!archivo) return;
-    if (fotoAnterior.current) URL.revokeObjectURL(fotoAnterior.current);
-    const url = URL.createObjectURL(archivo);
-    fotoAnterior.current = url;
+    if (urlVieja.current) URL.revokeObjectURL(urlVieja.current);
+    const url = URL.createObjectURL(file);
+    urlVieja.current = url;
+
     setResultado(null);
     setError("");
-    setFoto(url);
+    setPreview(url);
   }
 
-  const listo = Boolean(modelo && etiquetas.length > 0);
-  const etiquetasDistintas = etiquetas.some((etiqueta) => !CLASES.includes(etiqueta));
+  async function clasificar() {
+    if (!modelo || !imgRef.current || labels.length === 0) return;
+
+    setTrabajando(true);
+    setError("");
+    let tensorSalida = null;
+
+    try {
+      // Teachable Machine
+      tensorSalida = tf.tidy(() => {
+        const pixels = tf.browser.fromPixels(imgRef.current);
+        const h = pixels.shape[0];
+        const w = pixels.shape[1];
+        const lado = Math.min(h, w);
+        const y0 = Math.floor((h - lado) / 2);
+        const x0 = Math.floor((w - lado) / 2);
+        const crop = pixels.slice([y0, x0, 0], [lado, lado, 3]);
+        const resized = tf.image.resizeBilinear(crop, [224, 224]);
+        const normalizado = resized.toFloat().div(127.5).sub(1).expandDims(0);
+        return modelo.predict(normalizado);
+      });
+
+      const probs = Array.from(await tensorSalida.data());
+      let mejor = 0;
+      for (let i = 1; i < probs.length; i++) {
+        if (probs[i] > probs[mejor]) mejor = i;
+      }
+
+      const tipo = labels[mejor];
+      if (!tipo) throw new Error("Clase rara del modelo");
+
+      const item = {
+        tipo: tipo,
+        confianza: probs[mejor],
+        origen: "web",
+      };
+      setResultado(item);
+
+      // solo tipo + confianza
+      const res = await fetch(API + "/api/clasificaciones/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(item),
+      });
+      if (!res.ok) {
+        throw new Error("No se guardo en el historial (HTTP " + res.status + ")");
+      }
+      await traerHistorial();
+    } catch (e) {
+      setError(e.message || "Fallo al clasificar");
+    }
+
+    if (tensorSalida) tensorSalida.dispose();
+    setTrabajando(false);
+  }
+
+  const listo = modelo && labels.length > 0;
 
   return (
-    <section className="panel" aria-labelledby="titulo-clasificar">
-      <div className="encabezado-panel">
-        <p className="etiqueta">RÍORUTAS · VISIÓN</p>
-        <h1 id="titulo-clasificar">¿Qué embarcación es?</h1>
-        <p className="introduccion">
-          Elige una foto. La clasificación ocurre en este navegador y la imagen no se envía a ningún servidor. Solo se guarda la clase y la confianza.
-        </p>
-      </div>
-      <label className="archivo">Foto de la embarcación
-        <input type="file" accept="image/*" disabled={!listo} onChange={elegirFoto} />
+    <section className="panel">
+      <h1>Clasificar foto</h1>
+      <p className="intro">
+        La clasificacion corre en tu navegador. Solo se guarda la clase y la confianza, no la imagen.
+      </p>
+
+      <label className="archivo">
+        Elegir foto
+        <input type="file" accept="image/*" disabled={!listo} onChange={onElegirFoto} />
       </label>
-      {!listo && !errorModelo && <p>Cargando modelo…</p>}
-      {errorModelo && <p className="error" role="alert">{errorModelo}</p>}
-      {etiquetasDistintas && (
-        <p className="aviso" role="status">
-          El modelo tiene clases distintas de lancha, rapido, ferry y otro. Django solo acepta esos nombres, en minúsculas y sin tildes.
-        </p>
+
+      {!listo && !msgModelo && <p>Cargando modelo...</p>}
+      {msgModelo && <p className="error">{msgModelo}</p>}
+
+      {preview && (
+        <img
+          ref={imgRef}
+          className="foto"
+          src={preview}
+          alt="foto a clasificar"
+          width={300}
+          onLoad={clasificar}
+        />
       )}
-      {foto && <img ref={img} className="foto" src={foto} onLoad={clasificar} alt="Foto a clasificar" width={300} />}
-      {clasificando && <p role="status">Clasificando…</p>}
+
+      {trabajando && <p>Clasificando...</p>}
+
       {resultado && (
-        <h2>{nombreVisible(resultado.tipo)} · {Math.round(resultado.confianza * 100)} %</h2>
+        <h2>
+          {etiquetaBonita(resultado.tipo)} · {Math.round(resultado.confianza * 100)} %
+        </h2>
       )}
-      {error && <p className="error" role="alert">{error}</p>}
-      <h2>Últimas clasificaciones</h2>
-      {errorHistorial && <p className="error" role="alert">{errorHistorial}</p>}
-      {historial.length === 0 && !errorHistorial
-        ? <p>Aún no hay clasificaciones.</p>
-        : (
-          <ul className="historial">
-            {historial.map((c) => (
-              <li key={c.id}>{nombreVisible(c.tipo)} · {Math.round(c.confianza * 100)} % · {c.origen}</li>
-            ))}
-          </ul>
-        )}
+
+      {error && <p className="error">{error}</p>}
+
+      <h2>Ultimas clasificaciones</h2>
+      {historial.length === 0 ? (
+        <p>Aun no hay nada en el historial.</p>
+      ) : (
+        <ul className="historial">
+          {historial.map((c) => (
+            <li key={c.id}>
+              {etiquetaBonita(c.tipo)} · {Math.round(c.confianza * 100)} % · {c.origen}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

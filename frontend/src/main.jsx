@@ -1,34 +1,48 @@
-import React, { lazy, Suspense } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
 import EstimarTiempo from "./pages/EstimarTiempo.jsx";
+import ClasificarFoto from "./pages/ClasificarFoto.jsx";
 import "./styles.css";
 
-const ClasificarFoto = lazy(() => import("./pages/ClasificarFoto.jsx"));
+// rutas sin react-router
+let path = window.location.pathname;
+if (path.endsWith("/") && path.length > 1) {
+  path = path.slice(0, -1);
+}
+if (path === "") path = "/";
 
-const ruta = location.pathname.replace(/\/$/, "") || "/";
-const pagina = ruta === "/clasificar"
-  ? "clasificar"
-  : (ruta === "/" || ruta === "/estimar" ? "estimar" : "otra");
+let pagina = "otra";
+if (path === "/" || path === "/estimar") {
+  pagina = "estimar";
+} else if (path === "/clasificar") {
+  pagina = "clasificar";
+}
 
-document.title = pagina === "clasificar" ? "Clasificar foto | RíoRutas" : "Estimar tiempo | RíoRutas";
+if (pagina === "clasificar") {
+  document.title = "Clasificar foto | RioRutas";
+} else {
+  document.title = "Estimar tiempo | RioRutas";
+}
 
 createRoot(document.getElementById("root")).render(
   <>
-    <header><nav aria-label="Menú principal">
-      <a className="marca" href="/">RíoRutas</a>
-      <span className="enlaces">
-        <a href="/estimar" aria-current={ruta === "/estimar" ? "page" : undefined}>Estimar tiempo</a>
-        <a href="/clasificar" aria-current={ruta === "/clasificar" ? "page" : undefined}>Clasificar foto</a>
-      </span>
-    </nav></header>
+    <header>
+      <nav>
+        <a className="marca" href="/">RioRutas</a>
+        <span className="enlaces">
+          <a href="/estimar">Estimar tiempo</a>
+          <a href="/clasificar">Clasificar foto</a>
+        </span>
+      </nav>
+    </header>
     <main>
       {pagina === "estimar" && <EstimarTiempo />}
-      {pagina === "clasificar" && (
-        <Suspense fallback={<p>Cargando…</p>}>
-          <ClasificarFoto />
-        </Suspense>
+      {pagina === "clasificar" && <ClasificarFoto />}
+      {pagina === "otra" && (
+        <p>
+          Pagina no encontrada. <a href="/estimar">Ir a estimar</a>
+        </p>
       )}
-      {pagina === "otra" && <p>Página no disponible. <a href="/estimar">Estimar tiempo</a></p>}
     </main>
   </>
 );

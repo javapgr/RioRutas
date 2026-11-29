@@ -5,84 +5,107 @@ from . import ml
 from .referencias import TIEMPOS_PUBLICADOS
 from .serializers import ViajeSerializer
 
-VELOCIDADES_REFERENCIA_KMH = {"lancha": 15, "rapido": 30, "ferry": 12}
-AJUSTES_SENTIDO = {"bajada": 1.15, "surcada": 0.85}
-AJUSTES_TEMPORADA = {"creciente": 1, "vaciante": 0.9}
+# si no hay modelo, usamos estas velocidades aprox (km/h)
+VEL_REF = {
+    "lancha": 15,
+    "rapido": 30,
+    "ferry": 12,
+}
+# la bajada suele ser un poco mas rapida que surcada
+MULT_SENTIDO = {
+    "bajada": 1.15,
+    "surcada": 0.85,
+}
+MULT_TEMPORADA = {
+    "creciente": 1.0,
+    "vaciante": 0.9,
+}
 
 
 @api_view(["POST"])
 def predecir(request):
-    viaje = ViajeSerializer(data=request.data)
-    viaje.is_valid(raise_exception=True)
+    """Recibe un viaje y responde horas estimadas."""
+    ser = ViajeSerializer(data=request.data)
+    ser.is_valid(raise_exception=True)
+    datos = ser.validated_data
+
+    #  intentar con el modelo de entrenamiento
     try:
-        horas, meta = ml.predecir(viaje.validated_data)
-    except ml.RutaDesconocida as error:
-        return Response({"detail": str(error)}, status=400)
-    except ml.ModeloNoDisponible:
-        datos = viaje.validated_data
-        referencia = TIEMPOS_PUBLICADOS.get((
-            datos["origen"].strip().lower(),
-            datos["destino"].strip().lower(),
-            datos["tipo_embarcacion"],
-        ))
-        if referencia:
-            horas, fuente, enlace = referencia
-            return Response({
-                "horas_estimadas": horas,
-                "metodo": "publicado",
-                "fuente": fuente,
-                "fuente_url": enlace,
-            })
-        velocidad = (
-            VELOCIDADES_REFERENCIA_KMH[datos["tipo_embarcacion"]]
-            * AJUSTES_SENTIDO[datos["sentido"]]
-            * AJUSTES_TEMPORADA[datos["temporada"]]
-        )
+        horas, meta = ml.predecir(datos)
         return Response({
-            "horas_estimadas": round(datos["distancia_km"] / velocidad, 2),
-            "velocidad_referencia_kmh": round(velocidad, 2),
-            "metodo": "referencial",
+            "horas_estimadas": round(horas, 1),
+            "mae_horas": meta["mae_test"],
+            "version_modelo": meta["version"],
         })
+    except ml.RutaDesconocida as e:
+        return Response({"detail": str(e)}, status=400)
+    except ml.ModeloNoDisponible:
+        pass  # si no hay modelo, no haga nada
+
+    # 2) si hay un tiempo publicado para esa ruta + embarcacion
+    clave = (
+        datos["origen"].strip().lower(),
+        datos["destino"].strip().lower(),
+        datos["tipo_embarcacion"],
+    )
+    publicado = TIEMPOS_PUBLICADOS.get(clave)
+    if publicado is not None:
+        horas, fuente, url = publicado
+        return Response({
+            "horas_estimadas": horas,
+            "metodo": "publicado",
+            "fuente": fuente,
+            "fuente_url": url,
+        })
+
+    # 3) ultimo recurso: distancia / velocidad referencial
+    vel = VEL_REF[datos["tipo_embarcacion"]]
+    vel = vel * MULT_SENTIDO[datos["sentido"]]
+    vel = vel * MULT_TEMPORADA[datos["temporada"]]
+    horas = datos["distancia_km"] / vel
+
     return Response({
-        "horas_estimadas": round(horas, 1),
-        "mae_horas": meta["mae_test"],
-        "version_modelo": meta["version"],
+        "horas_estimadas": round(horas, 2),
+        "velocidad_referencia_kmh": round(vel, 2),
+        "metodo": "referencial",
     })
 
 
 @api_view(["GET"])
 def info_modelo(request):
+    """Metadatos del modelo si esta instalado."""
     try:
-        _, _, meta = ml.cargar()
-    except ml.ModeloNoDisponible as error:
-        return Response({"detail": str(error)}, status=503)
+        _modelo, _prep, meta = ml.cargar()
+    except ml.ModeloNoDisponible as e:
+        return Response({"detail": str(e)}, status=503)
     return Response(meta)
 
 
 @api_view(["GET"])
 def rutas_disponibles(request):
+    """Lista origen/destino que se pueden estimar."""
+    rutas = None
+
     try:
-        _, _, meta = ml.cargar()
+        _modelo, _prep, meta = ml.cargar()
+        rutas = meta.get("rutas_entrenamiento")
     except ml.ModeloNoDisponible:
         rutas = None
-    else:
-        rutas = meta.get("rutas_entrenamiento")
 
-    if not rutas:
-        rutas = sorted({
-            (origen, destino)
-            for origen, destino, _ in TIEMPOS_PUBLICADOS
-        })
-    else:
-        rutas = sorted({
-            (str(origen).strip().lower(), str(destino).strip().lower())
-            for origen, destino in rutas
-            if str(origen).strip() and str(destino).strip()
-        })
+    pares = set()
 
+    if rutas:
+        for item in rutas:
+            o = str(item[0]).strip().lower()
+            d = str(item[1]).strip().lower()
+            if o and d:
+                pares.add((o, d))
+    else:
+        # sin modelo: saco las rutas de los tiempos publicados
+        for origen, destino, _tipo in TIEMPOS_PUBLICADOS:
+            pares.add((origen, destino))
+
+    lista = sorted(pares)
     return Response({
-        "rutas": [
-            {"origen": origen, "destino": destino}
-            for origen, destino in rutas
-        ]
+        "rutas": [{"origen": o, "destino": d} for o, d in lista],
     })
