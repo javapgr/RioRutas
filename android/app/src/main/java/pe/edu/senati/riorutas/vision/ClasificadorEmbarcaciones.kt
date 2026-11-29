@@ -8,7 +8,6 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 
-/** El modelo todavía no está en assets. */
 class ModeloAusente(mensaje: String, causa: Throwable? = null) : Exception(mensaje, causa)
 
 class ClasificadorEmbarcaciones(context: Context) {
