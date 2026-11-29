@@ -14,7 +14,6 @@ async function leerJson(ruta, nombre) {
   const respuesta = await fetch(ruta);
   const tipo = respuesta.headers.get("content-type") || "";
   const texto = await respuesta.text();
-  // la respuesta de Vite responde con index.html si el archivo no existe.
   if (!respuesta.ok || texto.trim().startsWith("<") || !tipo.includes("json")) {
     throw new Error(`No está ${nombre}.`);
   }
