@@ -8,6 +8,11 @@ dist/
 .ipynb_checkpoints/
 db.sqlite3
 frontend/.npm-cache/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
 # viajes.csv y los tres artefactos de prediccion/modelos sí se versionan:
 # son datos y un modelo de PRUEBA para que la API responda antes del Colab.
 # El equipo debe reemplazarlos con la exportación real de MySQL.

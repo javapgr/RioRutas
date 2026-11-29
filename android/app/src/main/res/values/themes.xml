@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RioRutas" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#287D68</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#173D3A</item>
+        <item name="android:navigationBarColor">#173D3A</item>
+    </style>
+</resources>

@@ -6,9 +6,11 @@
 [![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow%2FKeras-2.21%20%2F%203.15-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-TFJS-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/js)
+[![LiteRT](https://img.shields.io/badge/LiteRT-2.3.0-FF6F00)](https://ai.google.dev/edge/litert)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
-Estima cuántas horas dura un viaje fluvial en Loreto según el origen, el destino, la embarcación, el sentido y la temporada.
+Estima cuántas horas dura un viaje fluvial en Loreto según el origen, el destino, la embarcación, el sentido y la temporada. También clasifica una foto de embarcación en el navegador o en el celular: la imagen no sale del dispositivo y Django solo guarda la clase y la confianza.
 
 ## Captura
 
@@ -46,8 +48,9 @@ flowchart LR
 | Datos | MySQL 8. Exportación con `ml/exportar.sql`. |
 | Entrenamiento | Google Colab, pandas, scikit-learn, TensorFlow y Keras. Cuaderno `ml/S05_T07_Entrenamiento_Equipo.ipynb`. |
 | API | Python 3.12, Django 5.2, Django REST Framework y django-cors-headers. |
-| Frontend | React 19 y Vite 7, en `http://localhost:5173`. |
-| Modelo de prueba | TensorFlow 2.21.0, Keras 3.15.1, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.1 y joblib 1.6.0. |
+| Frontend | React 19 y Vite 7, en `http://localhost:5173`. TensorFlow.js clasifica la foto en el navegador. |
+| Móvil | Kotlin, ViewBinding, Coroutines, Retrofit y LiteRT `com.google.ai.edge.litert:litert:2.3.0`, en `android/`. |
+| Modelo de prueba | TensorFlow 2.21.0, Keras 3.15.1, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.1 y joblib 1.6.0. El clasificador de fotos lo entrena el equipo en Teachable Machine. |
 
 ## Instalación y ejecución en Windows
 
@@ -59,6 +62,7 @@ Hace falta Python 3.12 y Node.js compatible con Vite 7. Para entrenar con viajes
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r .\riorutas-ml\requirements.txt
+python .\riorutas-ml\manage.py migrate
 python .\riorutas-ml\manage.py runserver 8000
 ```
 
@@ -77,7 +81,7 @@ Abre `http://localhost:5173`. Por defecto el frontend consulta `http://localhost
 ### Pruebas y compilación
 
 ```powershell
-.\.venv\Scripts\python.exe .\riorutas-ml\manage.py test prediccion
+.\.venv\Scripts\python.exe .\riorutas-ml\manage.py test prediccion vision
 Set-Location .\frontend
 npm run build
 ```
@@ -101,6 +105,8 @@ Si los artefactos no están, la API puede devolver un tiempo publicado para una 
 | `GET` | `/api/rutas/` | Rutas del entrenamiento. Si no hay modelo, usa las rutas publicadas disponibles. |
 | `POST` | `/api/predecir/` | Recibe un viaje y devuelve la duración estimada, el margen y la versión. |
 | `GET` | `/api/modelo/` | Metadatos del modelo cuando está instalado. |
+| `GET` | `/api/clasificaciones/` | Historial de clasificaciones de fotos, de la más reciente a la más antigua. |
+| `POST` | `/api/clasificaciones/` | Registra una clase, su confianza y el origen (`web` o `android`). No recibe la foto. |
 
 CORS permite `http://localhost:5173`.
 
@@ -185,10 +191,13 @@ La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El grá
 │   ├── curva-perdida.png
 │   └── real-vs-predicho.png
 ├── frontend/
+│   ├── public/modelo-embarcaciones/   # model.json, metadata.json, weights.bin
 │   ├── src/pages/EstimarTiempo.jsx
+│   ├── src/pages/ClasificarFoto.jsx
 │   ├── src/main.jsx
 │   └── .env.example
 ├── ml/
+│   ├── teachable-machine/             # capturas de precisión y matriz de confusión
 │   ├── S05_T07_Entrenamiento_Equipo.ipynb
 │   ├── exportar.sql
 │   ├── generar_viajes_prueba.py
@@ -196,20 +205,145 @@ La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El grá
 │   ├── semilla_viajes_prueba.sql
 │   ├── solicitud_datos_apn.md
 │   └── viajes.csv
+├── android/
+│   └── app/src/main/
+│       ├── assets/                    # model_unquant.tflite, labels.txt
+│       └── java/pe/edu/senati/riorutas/vision/
 └── riorutas-ml/
     ├── manage.py
     ├── requirements.txt
     ├── config/
-    └── prediccion/
-        ├── ml.py
+    ├── prediccion/
+    │   ├── ml.py
+    │   ├── serializers.py
+    │   ├── views.py
+    │   ├── tests.py
+    │   └── modelos/
+    │       ├── modelo_tiempo.keras
+    │       ├── preprocesador.joblib
+    │       └── metadata.json
+    └── vision/
+        ├── models.py
         ├── serializers.py
         ├── views.py
-        ├── tests.py
-        └── modelos/
-            ├── modelo_tiempo.keras
-            ├── preprocesador.joblib
-            └── metadata.json
+        ├── admin.py
+        └── tests.py
 ```
+
+## T08 · Clasificador de embarcaciones
+
+La foto se clasifica en el dispositivo. Django solo recibe la clase y la confianza, y las guarda en el historial. El mismo modelo de Teachable Machine se exporta dos veces: TensorFlow.js para la web y TensorFlow Lite de punto flotante para Android.
+
+```mermaid
+flowchart LR
+  tm[Teachable Machine] --> js[model.json + weights.bin]
+  tm --> tflite[model_unquant.tflite]
+  js --> react[React clasifica en el navegador]
+  tflite --> cel[Android clasifica en el celular]
+  react --> api["POST /api/clasificaciones/"]
+  cel --> api
+  api --> hist[(historial)]
+```
+
+Las clases, tal cual, sin tildes y en minúsculas: `lancha`, `rapido`, `ferry` y `otro`. `otro` cubre muelle vacío, río sin embarcaciones, calle o peque-peque, para que el modelo no responda «lancha» ante cualquier foto.
+
+### Dónde va cada archivo del modelo
+
+Todavía no están en el repositorio: se entrenan con fotos propias. Si faltan, la web y la app avisan y no clasifican.
+
+| Exportación en Teachable Machine | Archivos | Carpeta |
+|---|---|---|
+| Tensorflow.js → Download | `model.json`, `metadata.json`, `weights.bin` | `frontend/public/modelo-embarcaciones/` |
+| Tensorflow Lite → Floating point → Download | `model_unquant.tflite`, `labels.txt` | `android/app/src/main/assets/` |
+
+No uses el modelo cuantizado. La web y Android normalizan cada canal a [-1, 1], que es lo que espera la exportación Floating point. Hay una nota igual en cada carpeta.
+
+Las capturas de Under the hood van en `ml/teachable-machine/` (`precision-por-clase.png` y `matriz-confusion.png`).
+
+### Entrenar
+
+1. En [Teachable Machine](https://teachablemachine.withgoogle.com/) elige Image Project y luego Standard image model.
+2. Crea las cuatro clases con los nombres de arriba. Mínimo 60 fotos propias por clase, con distinto ángulo, distancia, hora y fondo. No subas las 10 fotos por clase que vas a usar de prueba. Evita rostros reconocibles.
+3. En Advanced: 50 épocas, batch size 16, learning rate 0.001. Train Model.
+4. Abre Under the hood y guarda la precisión por clase y la matriz de confusión.
+5. Prueba las 40 fotos apartadas y completa la tabla de abajo.
+6. Exporta los dos formatos y cópialos a las carpetas de la tabla.
+7. Save project to Drive. Sin eso, al cerrar la pestaña se pierde el entrenamiento.
+
+Enlace al proyecto guardado en Drive: pendiente.
+
+### Ejecutar en Windows
+
+La API de la T07 tiene que estar en marcha. `migrate` crea la tabla del historial. El emulador llama a la PC como `10.0.2.2`, y ese host ya está en `ALLOWED_HOSTS`. CORS sigue permitiendo `http://localhost:5173`.
+
+Terminal 1, desde la raíz:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python .\riorutas-ml\manage.py migrate
+python .\riorutas-ml\manage.py runserver 8000
+```
+
+Para revisar el historial en el navegador: `python .\riorutas-ml\manage.py createsuperuser` y abre `http://localhost:8000/admin/`.
+
+Terminal 2:
+
+```powershell
+Set-Location .\frontend
+npm ci
+npm run dev
+```
+
+Abre `http://localhost:5173/clasificar`. Elige una foto. La página tiene que mostrar algo como «Rápido · 92 %» y la fila en «Últimas clasificaciones», con origen `web`.
+
+Android Studio: File → Open y elige la carpeta `android`. Conecta un emulador y pulsa Run. El botón «Elegir foto» clasifica en el celular y envía el resultado a `http://10.0.2.2:8000/`. En el manifiesto, `usesCleartextTraffic` está activo solo porque el Django de desarrollo usa HTTP.
+
+En un celular físico `10.0.2.2` no existe. Levanta la API con `python .\riorutas-ml\manage.py runserver 0.0.0.0:8000`, agrega la IP de la PC a `ALLOWED_HOSTS` y cámbiala en `android/app/src/main/java/pe/edu/senati/riorutas/vision/ApiRioRutas.kt`. El celular y la PC tienen que estar en la misma wifi.
+
+Compilar el apk de depuración, con el SDK de Android instalado:
+
+```powershell
+Set-Location .\android
+.\gradlew.bat :app:assembleDebug
+```
+
+### Resultados del clasificador
+
+Cifras pendientes. Se completan con el modelo entrenado por el equipo, no con un modelo de prueba.
+
+Precisión por clase, en Under the hood. Captura: `ml/teachable-machine/precision-por-clase.png`.
+
+| Clase | Precisión |
+|---|---|
+| lancha | Pendiente |
+| rapido | Pendiente |
+| ferry | Pendiente |
+| otro | Pendiente |
+
+Matriz de confusión. Captura: `ml/teachable-machine/matriz-confusion.png`. Filas: clase real. Columnas: clase predicha.
+
+|  | lancha | rapido | ferry | otro |
+|---|---|---|---|---|
+| lancha | Pendiente | Pendiente | Pendiente | Pendiente |
+| rapido | Pendiente | Pendiente | Pendiente | Pendiente |
+| ferry | Pendiente | Pendiente | Pendiente | Pendiente |
+| otro | Pendiente | Pendiente | Pendiente | Pendiente |
+
+Cuarenta fotos apartadas, diez por clase, que no entraron a Teachable Machine.
+
+| Clase | Fotos de prueba | Aciertos | Precisión |
+|---|---|---|---|
+| lancha | 10 | Pendiente | Pendiente |
+| rapido | 10 | Pendiente | Pendiente |
+| ferry | 10 | Pendiente | Pendiente |
+| otro | 10 | Pendiente | Pendiente |
+| Total | 40 | Pendiente | Pendiente |
+
+### Video de evidencia
+
+Máximo 3 minutos, con el nombre `S05_T08_Video_<Apellidos>.mp4`. En este orden: la matriz de confusión en Teachable Machine, la web clasificando una foto que el modelo no vio, el celular o el emulador clasificando otra, y las dos filas en el historial con origen `web` y `android`.
+
+Para la sustentación: por qué la foto nunca se envía al servidor, qué clase confunde más el modelo y por qué, y qué pasa en Android si no se normaliza la imagen a [-1, 1].
 
 ## Preguntas
 
@@ -232,3 +366,14 @@ El `OneHotEncoder` usa `handle_unknown="ignore"`: una categoría nueva no rompe 
 - Qué parte del código o del texto vino de la IA: De GitHub Copilot (versión gratuita) salieron `ml/generar_viajes_prueba.py`, el `ml/viajes.csv` de prueba, `ml/semilla_viajes_prueba.sql`, `ml/migracion_sentido_temporada.sql`, los artefactos del modelo de prueba en `riorutas-ml/prediccion/modelos/`, las pruebas de predicción en `riorutas-ml/prediccion/tests.py`, los pines de TensorFlow, Keras, scikit-learn, NumPy, pandas y joblib en `requirements.txt`, y la redacción de este README. También vino de esa ayuda la carga de rutas desde la API, los ajustes de la interfaz, las pruebas y la documentación.
 - Cómo verificamos que funcionaba: Ejecutamos `manage.py test prediccion` y pasaron las 4 pruebas. El frontend compiló con `npm run build`. La petición POST de ejemplo (Iquitos, Nauta, lancha, bajada, creciente, 120 km) respondió `{"horas_estimadas": 11.2, "mae_horas": 1.4773, "version_modelo": "1.0"}`. Con los datos de prueba, el MAE del modelo fue 1,48 h y el de la base 18,32 h.
 - Qué cambiamos de lo que propuso: Revisamos los nombres de los campos y las rutas de Loreto, y aclaramos que los datos y el modelo son de prueba y que se reemplazarán con los reales de Colab. Si el equipo cambió algo más, debe ajustarlo en este apartado.
+
+## Declaración de uso de IA · T08
+
+Misma plantilla que la T07. Completa cada línea antes de entregar. La última es obligatoria en esta tarea.
+
+- Herramienta(s): (completar)
+- Para qué la usamos (pasos concretos): (completar)
+- Qué parte del código o del texto vino de la IA: (completar)
+- Cómo verificamos que funcionaba: (completar)
+- Qué cambiamos de lo que propuso: (completar)
+- ¿La IA nos ayudó a elegir o etiquetar fotos? Sí o no, y cómo: (completar)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RíoRutas</string>
+    <string name="etiqueta">RÍORUTAS · VISIÓN</string>
+    <string name="titulo">¿Qué embarcación es?</string>
+    <string name="introduccion">Elige una foto. La clasificación ocurre en este celular y la imagen no se envía a ningún servidor. Solo se guarda la clase y la confianza.</string>
+    <string name="elegir_foto">Elegir foto</string>
+    <string name="foto_a_clasificar">Foto a clasificar</string>
+    <string name="ultimas">Últimas clasificaciones</string>
+    <string name="historial_vacio">Aún no hay clasificaciones.</string>
+    <string name="foto_invalida">No se pudo leer esa foto.</string>
+    <string name="clasificando">Clasificando…</string>
+</resources>
