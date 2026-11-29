@@ -14,7 +14,7 @@ async function leerJson(ruta, nombre) {
   const respuesta = await fetch(ruta);
   const tipo = respuesta.headers.get("content-type") || "";
   const texto = await respuesta.text();
-  // En desarrollo, Vite responde con index.html si el archivo no existe.
+  // la respuesta de Vite responde con index.html si el archivo no existe.
   if (!respuesta.ok || texto.trim().startsWith("<") || !tipo.includes("json")) {
     throw new Error(`No está ${nombre}.`);
   }
@@ -109,7 +109,7 @@ export default function ClasificarFoto() {
       salida = tf.tidy(() => {
         const t = tf.browser.fromPixels(img.current);
         const [h, w] = t.shape;
-        const s = Math.min(h, w); // recorte cuadrado al centro, como Teachable Machine
+        const s = Math.min(h, w); 
         const cuadro = t.slice(
           [Math.floor((h - s) / 2), Math.floor((w - s) / 2), 0],
           [s, s, 3],
