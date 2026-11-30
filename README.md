@@ -161,12 +161,9 @@ Matriz de confusión (`ml/teachable-machine/matriz-confusion.png`):
 Sustentación: ¿por qué la foto no va al servidor? ¿qué clase confunde más? ¿qué pasa si en Android no se normaliza a [-1, 1]?
 
 ## Declaración de uso de IA · T08
-
-**50 % IA / 50 % propio.**
-
-- Herramienta(s): GitHub Copilot y Cursor.
+- Herramienta(s): GitHub Copilot.
 - Para qué: borrador de `vision`, endpoint de clasificaciones y estructura del README T08.
 - De la IA (~50 %): modelo/serializer/admin de `vision`, plantilla README T08.
-- Nuestro (~50 %): `ClasificarFoto.jsx`, `main.jsx`, Android (Activity/ViewModel/repo), entrenamiento y etiquetas en Teachable Machine.
+- Mio (~50 %): `ClasificarFoto.jsx`, `main.jsx`, Android (Activity/ViewModel/repo), entrenamiento y etiquetas en Teachable Machine.
 - Verificación: `/clasificar` muestra clase + % y fila con origen `web` en `/api/clasificaciones/`.
 - ¿La IA nos ayudó a elegir o etiquetar fotos? No. Fotos y etiquetas las preparamos nosotros.
