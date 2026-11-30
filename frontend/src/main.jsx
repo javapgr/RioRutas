@@ -1,8 +1,10 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import EstimarTiempo from "./pages/EstimarTiempo.jsx";
-import ClasificarFoto from "./pages/ClasificarFoto.jsx";
 import "./styles.css";
+
+// clasificar carga aparte (usa TensorFlow.js y pesa)
+const ClasificarFoto = lazy(() => import("./pages/ClasificarFoto.jsx"));
 
 // rutas sin react-router
 let path = window.location.pathname;
@@ -37,7 +39,11 @@ createRoot(document.getElementById("root")).render(
     </header>
     <main>
       {pagina === "estimar" && <EstimarTiempo />}
-      {pagina === "clasificar" && <ClasificarFoto />}
+      {pagina === "clasificar" && (
+        <Suspense fallback={<p>Cargando...</p>}>
+          <ClasificarFoto />
+        </Suspense>
+      )}
       {pagina === "otra" && (
         <p>
           Pagina no encontrada. <a href="/estimar">Ir a estimar</a>
