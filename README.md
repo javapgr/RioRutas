@@ -247,6 +247,10 @@ flowchart LR
 
 Las clases, tal cual, sin tildes y en minúsculas: `lancha`, `rapido`, `ferry` y `otro`. `otro` cubre muelle vacío, río sin embarcaciones, calle o peque-peque, para que el modelo no responda «lancha» ante cualquier foto.
 
+Vista previa en Teachable Machine: el modelo reconoce una lancha con 100 % de confianza.
+
+![Vista previa en Teachable Machine: lancha al 100 %](ml/teachable-machine/vista-previa-lancha.png)
+
 ### Dónde va cada archivo del modelo
 
 Todavía no están en el repositorio: se entrenan con fotos propias. Si faltan, la web y la app avisan y no clasifican.
@@ -258,7 +262,7 @@ Todavía no están en el repositorio: se entrenan con fotos propias. Si faltan, 
 
 No uses el modelo cuantizado. La web y Android normalizan cada canal a [-1, 1], que es lo que espera la exportación Floating point. Hay una nota igual en cada carpeta.
 
-Las capturas de Under the hood van en `ml/teachable-machine/` (`precision-por-clase.png` y `matriz-confusion.png`).
+Las capturas de Teachable Machine van en `ml/teachable-machine/` (`vista-previa-lancha.png`, y luego `precision-por-clase.png` y `matriz-confusion.png` de Under the hood).
 
 ### Entrenar
 
