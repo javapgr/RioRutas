@@ -3,7 +3,6 @@ package pe.edu.senati.riorutas.vision
 import android.content.Context
 import android.graphics.Bitmap
 import org.tensorflow.lite.Interpreter
-import java.io.FileInputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
@@ -13,6 +12,7 @@ class ModeloAusente(mensaje: String, causa: Throwable? = null) : Exception(mensa
 class ClasificadorEmbarcaciones(context: Context) {
     private val etiquetas: List<String>
     private val interprete: Interpreter
+    private var cerrado = false
 
     init {
         try {
@@ -35,12 +35,13 @@ class ClasificadorEmbarcaciones(context: Context) {
 
     private fun cargarModelo(context: Context): ByteBuffer {
         val fd = context.assets.openFd("model_unquant.tflite")
-        return FileInputStream(fd.fileDescriptor).channel.use {
-            it.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength)
+        return fd.createInputStream().use { stream ->
+            stream.channel.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength)
         }
     }
 
     fun clasificar(foto: Bitmap): Pair<String, Float> = synchronized(this) {
+        check(!cerrado)
         if (foto.width <= 0 || foto.height <= 0) {
             throw IllegalArgumentException("La foto no tiene un tamaño válido.")
         }
@@ -68,5 +69,10 @@ class ClasificadorEmbarcaciones(context: Context) {
         etiquetas[i] to salida[0][i]
     }
 
-    fun cerrar() = interprete.close()
+    fun cerrar() = synchronized(this) {
+        if (!cerrado) {
+            interprete.close()
+            cerrado = true
+        }
+    }
 }

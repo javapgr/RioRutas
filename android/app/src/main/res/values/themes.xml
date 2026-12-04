@@ -6,4 +6,26 @@
         <item name="android:statusBarColor">#173D3A</item>
         <item name="android:navigationBarColor">#173D3A</item>
     </style>
+    <style name="Theme.RioRutas.Formulario" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#287D68</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+    <style name="RioRutas.BotonNavegacion" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:tint">@color/texto_tab_monocroma</item>
+    </style>
+    <style name="RioRutas.Segmento" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/fondo_segmento_monocromo</item>
+        <item name="android:textColor">@color/texto_segmento_monocromo</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

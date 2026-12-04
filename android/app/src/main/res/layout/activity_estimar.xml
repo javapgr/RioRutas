@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EEEEEE" android:orientation="vertical" android:paddingHorizontal="20dp">
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:paddingBottom="10dp">
+      <TextView  android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/estimar_tiempo" android:textSize="26sp" android:textStyle="bold" android:accessibilityHeading="true" android:layout_marginBottom="16dp" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" >
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_origen" android:labelFor="@id/origen" android:textStyle="bold" android:layout_marginBottom="5dp" />
+      <androidx.appcompat.widget.AppCompatSpinner android:popupBackground="@android:color/white" android:backgroundTint="@null" android:saveEnabled="false" android:id="@+id/origen" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/selector_monocromo" />
+    </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_destino" android:labelFor="@id/destino" android:textStyle="bold" android:layout_marginBottom="5dp" />
+      <androidx.appcompat.widget.AppCompatSpinner android:popupBackground="@android:color/white" android:backgroundTint="@null" android:saveEnabled="false" android:id="@+id/destino" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/selector_monocromo" />
+    </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" >
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_embarcacion" android:labelFor="@id/embarcacion" android:textStyle="bold" android:layout_marginBottom="5dp" />
+      <androidx.appcompat.widget.AppCompatSpinner android:popupBackground="@android:color/white" android:backgroundTint="@null"  android:id="@+id/embarcacion" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/selector_monocromo" />
+    </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_distancia" android:labelFor="@id/distancia" android:textStyle="bold" android:layout_marginBottom="5dp" />
+      <EditText android:inputType="numberDecimal" android:hint="0" android:paddingHorizontal="14dp" android:textColor="#111111" android:id="@+id/distancia" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/superficie_monocroma" />
+    </LinearLayout>
+      </LinearLayout>
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_sentido" android:labelFor="@id/sentido" android:textStyle="bold" android:layout_marginBottom="5dp" />
+    <RadioGroup android:id="@+id/sentido" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="4dp" android:background="@drawable/superficie_monocroma" android:checkedButton="@+id/bajada" android:layout_marginBottom="12dp">
+      <RadioButton android:id="@+id/bajada" style="@style/RioRutas.Segmento" android:text="@string/sentido_bajada" />
+      <RadioButton android:id="@+id/subida" style="@style/RioRutas.Segmento" android:text="@string/sentido_subida" />
+    </RadioGroup>
+      <TextView  android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/viaje_temporada" android:labelFor="@id/temporada" android:textStyle="bold" android:layout_marginBottom="5dp" />
+    <RadioGroup android:id="@+id/temporada" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="4dp" android:background="@drawable/superficie_monocroma" android:checkedButton="@+id/creciente" android:layout_marginBottom="12dp">
+      <RadioButton android:id="@+id/creciente" style="@style/RioRutas.Segmento" android:text="@string/temporada_creciente" />
+      <RadioButton android:id="@+id/vaciante" style="@style/RioRutas.Segmento" android:text="@string/temporada_vaciante" />
+    </RadioGroup>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="74dp" android:background="@drawable/superficie_monocroma" android:gravity="center_vertical" android:paddingHorizontal="20dp" android:paddingVertical="8dp">
+        <TextView  android:layout_width="0dp" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/tiempo_estimado" android:layout_weight="1" />
+        <TextView android:id="@+id/resultado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#111111" android:text="@string/tiempo_pendiente" android:accessibilityLiveRegion="polite" android:textSize="28sp" android:textStyle="bold" />
+      </LinearLayout>
+      <TextView android:id="@+id/detalle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#111111"  android:visibility="gone" android:paddingTop="6dp" />
+      <TextView android:id="@+id/estado" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#111111"  android:accessibilityLiveRegion="polite" />
+      <Button android:id="@+id/reintentar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/reintentar_rutas" android:visibility="gone" />
+    </LinearLayout>
+  </ScrollView>
+  <com.google.android.material.button.MaterialButton android:id="@+id/calcular" android:layout_width="match_parent" android:layout_height="52dp"
+    android:insetTop="0dp" android:insetBottom="0dp" android:text="@string/estimar" android:textColor="#FFFFFF"
+    android:textAllCaps="false" android:textStyle="bold" app:backgroundTint="@color/fondo_accion_monocroma" app:cornerRadius="26dp" />
+  <include android:id="@+id/navegacion" layout="@layout/navegacion_monocroma" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="14dp" android:layout_marginBottom="8dp" />
+</LinearLayout>

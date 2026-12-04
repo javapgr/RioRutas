@@ -13,13 +13,23 @@
         <!-- usesCleartextTraffic solo en desarrollo: Django local responde por HTTP.
              En un servidor con HTTPS hay que quitarlo. -->
         <activity
-            android:name=".vision.ClasificarActivity"
+            android:name=".prediccion.EstimarActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".vision.ClasificarActivity" android:exported="false" />
+        <provider
+            android:name=".vision.CapturaFileProvider"
+            android:authorities="${applicationId}.capturas"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/rutas_captura" />
+        </provider>
     </application>
 
 </manifest>

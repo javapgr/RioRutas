@@ -1,10 +1,14 @@
 package pe.edu.senati.riorutas.vision
 
-/**
- * 10.0.2.2 es la PC vista desde el emulador.
- * En un celular físico, en la misma red wifi, cámbiala por http://IP_DE_LA_PC:8000/
- * y levanta Django con runserver 0.0.0.0:8000. Agrega esa IP a ALLOWED_HOSTS.
- */
+import pe.edu.senati.riorutas.BuildConfig
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
 object ApiRioRutas {
-    const val BASE_URL = "http://10.0.2.2:8000/"
+    val BASE_URL: String = BuildConfig.API_BASE_URL
+
+    fun cliente(baseUrl: String = BASE_URL): Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
 }

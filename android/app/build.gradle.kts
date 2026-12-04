@@ -1,6 +1,20 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+val apiBaseUrl = providers.gradleProperty("riorutasApiBaseUrl")
+    .orElse("http://10.0.2.2:8000/")
+    .get()
+val apiUri = URI(apiBaseUrl)
+require(
+    apiUri.scheme in listOf("http", "https") && apiUri.host != null &&
+        apiUri.rawUserInfo == null && apiUri.rawQuery == null &&
+        apiUri.rawFragment == null && apiBaseUrl.endsWith("/"),
+) {
+    "riorutasApiBaseUrl debe ser una URL HTTP o HTTPS terminada en /."
 }
 
 android {
@@ -13,6 +27,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     buildTypes {
@@ -31,6 +46,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         viewBinding = true
     }
 
