@@ -1,140 +1,229 @@
 import React, { useEffect, useState } from "react";
 
+// URL de la API (se puede cambiar con ej VITE_ML_URL)
 const API = (import.meta.env.VITE_ML_URL || "http://localhost:8000").replace(/\/$/, "");
-const formato = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 2 });
 
-function mensajeError(datos) {
-  if (typeof datos.detail === "string") return datos.detail;
-  return Object.entries(datos).map(([campo, mensaje]) =>
-    `${campo.replaceAll("_", " ")}: ${[].concat(mensaje).join(" ")}`
-  ).join(". ");
+function capitalizar(texto) {
+  if (!texto) return "";
+  return texto
+    .split(" ")
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(" ");
+}
+
+function leerError(data) {
+  if (data && typeof data.detail === "string") return data.detail;
+  if (!data || typeof data !== "object") return "Error desconocido";
+  const partes = [];
+  for (const key of Object.keys(data)) {
+    const msg = Array.isArray(data[key]) ? data[key].join(" ") : String(data[key]);
+    partes.push(key + ": " + msg);
+  }
+  return partes.join(". ");
 }
 
 export default function EstimarTiempo() {
-  const [rutas, guardarRutas] = useState([]);
-  const [origen, guardarOrigen] = useState("");
-  const [destino, guardarDestino] = useState("");
-  const [cargandoRutas, guardarCargandoRutas] = useState(true);
-  const [errorRutas, guardarErrorRutas] = useState("");
-  const [resultado, guardarResultado] = useState(null);
-  const [error, guardarError] = useState("");
-  const [cargando, guardarCargando] = useState(false);
+  const [rutas, setRutas] = useState([]);
+  const [origen, setOrigen] = useState("");
+  const [destino, setDestino] = useState("");
+  const [tipo, setTipo] = useState("lancha");
+  const [sentido, setSentido] = useState("bajada");
+  const [temporada, setTemporada] = useState("creciente");
+  const [distancia, setDistancia] = useState("");
+  const [resultado, setResultado] = useState(null);
+  const [error, setError] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [cargandoRutas, setCargandoRutas] = useState(true);
 
+  // peticion de las rutas al backend
   useEffect(() => {
-    const controlador = new AbortController();
+    let cancelado = false;
 
-    async function cargarRutas() {
-      try {
-        const respuesta = await fetch(`${API}/api/rutas/`, { signal: controlador.signal });
-        const contenido = await respuesta.json().catch(() => null);
-        if (!respuesta.ok || !Array.isArray(contenido?.rutas)) {
-          throw new Error(contenido ? mensajeError(contenido) : `Respuesta no disponible (HTTP ${respuesta.status}).`);
+    fetch(API + "/api/rutas/")
+      .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+      .then(({ ok, json }) => {
+        if (cancelado) return;
+        if (!ok || !json.rutas) {
+          setError("No pude cargar las rutas");
+          setCargandoRutas(false);
+          return;
         }
-        guardarRutas(contenido.rutas);
-        if (contenido.rutas.length === 0) guardarErrorRutas("No hay rutas disponibles para mostrar.");
-      } catch (fallo) {
-        if (fallo.name !== "AbortError") {
-          guardarErrorRutas(fallo instanceof TypeError
-            ? "No se pudieron cargar las rutas. Verifica que el servicio esté activo."
-            : fallo.message);
+        setRutas(json.rutas);
+        setCargandoRutas(false);
+      })
+      .catch(() => {
+        if (!cancelado) {
+          setError("No hay conexion con la API. Revisa que Django este corriendo.");
+          setCargandoRutas(false);
         }
-      } finally {
-        if (!controlador.signal.aborted) guardarCargandoRutas(false);
-      }
-    }
+      });
 
-    cargarRutas();
-    return () => controlador.abort();
+    return () => {
+      cancelado = true;
+    };
   }, []);
 
-  const origenes = [...new Set(rutas.map((ruta) => ruta.origen))];
-  const destinos = rutas
-    .filter((ruta) => ruta.origen === origen)
-    .map((ruta) => ruta.destino);
-
-  async function enviar(evento) {
-    evento.preventDefault();
-    const datos = Object.fromEntries(new FormData(evento.currentTarget));
-    datos.distancia_km = Number(datos.distancia_km);
-    guardarResultado(null);
-    guardarError("");
-    guardarCargando(true);
-    try {
-      const respuesta = await fetch(`${API}/api/predecir/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datos),
-      });
-      const contenido = await respuesta.json().catch(() => null);
-      if (!respuesta.ok || !contenido) {
-        throw new Error(contenido ? mensajeError(contenido) : `Respuesta no disponible (HTTP ${respuesta.status}).`);
-      }
-      guardarResultado(contenido);
-    } catch (fallo) {
-      guardarError(fallo instanceof TypeError ? "No se pudo conectar con el servicio de estimación." : fallo.message);
-    } finally {
-      guardarCargando(false);
+  // lista de origenes unicos
+  const listaOrigenes = [];
+  for (let i = 0; i < rutas.length; i++) {
+    if (!listaOrigenes.includes(rutas[i].origen)) {
+      listaOrigenes.push(rutas[i].origen);
     }
   }
 
+  // destinos segun el origen seleccionado
+  const listaDestinos = [];
+  for (let i = 0; i < rutas.length; i++) {
+    if (rutas[i].origen === origen) {
+      listaDestinos.push(rutas[i].destino);
+    }
+  }
+
+  function onCambiarOrigen(e) {
+    setOrigen(e.target.value);
+    setDestino("");
+    setResultado(null);
+  }
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    setError("");
+    setResultado(null);
+    setCargando(true);
+
+    const body = {
+      origen: origen,
+      destino: destino,
+      tipo_embarcacion: tipo,
+      sentido: sentido,
+      temporada: temporada,
+      distancia_km: Number(distancia),
+    };
+
+    try {
+      const res = await fetch(API + "/api/predecir/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok || !data) {
+        setError(data ? leerError(data) : "La API respondio mal (" + res.status + ")");
+        setCargando(false);
+        return;
+      }
+
+      setResultado(data);
+    } catch (err) {
+      setError("No se pudo conectar con el servicio de estimacion.");
+    }
+
+    setCargando(false);
+  }
+
   return (
-    <section className="panel" aria-labelledby="titulo">
-      <div className="encabezado-panel">
-        <p className="etiqueta">RÍORUTAS · PLANIFICADOR FLUVIAL</p>
-        <h1 id="titulo">Tu recorrido, a otra velocidad.</h1>
-        <p className="introduccion">Elige una ruta disponible y consulta una estimación para organizar tu viaje por el río.</p>
-      </div>
-      <form onSubmit={enviar}>
-        <fieldset disabled={cargando || cargandoRutas || rutas.length === 0}>
-          <legend>Detalles del recorrido</legend>
-          <label>Puerto de salida
-            <select name="origen" value={origen} onChange={(evento) => {
-              guardarOrigen(evento.target.value);
-              guardarDestino("");
-            }} required>
-              <option value="">{cargandoRutas ? "Cargando rutas..." : "Selecciona un puerto"}</option>
-              {origenes.map((puerto) => <option key={puerto} value={puerto}>{nombreVisible(puerto)}</option>)}
-            </select>
-          </label>
-          <label>Puerto de llegada
-            <select name="destino" value={destino} onChange={(evento) => guardarDestino(evento.target.value)} required disabled={!origen || cargando || cargandoRutas}>
-              <option value="">Selecciona un destino</option>
-              {destinos.map((puerto) => <option key={puerto} value={puerto}>{nombreVisible(puerto)}</option>)}
-            </select>
-          </label>
-          <label>Embarcación<select name="tipo_embarcacion">
-            <option value="lancha">Lancha</option><option value="rapido">Rápido</option><option value="ferry">Ferry</option>
-          </select></label>
-          <label>Sentido<select name="sentido">
-            <option value="bajada">Bajada</option><option value="surcada">Surcada</option>
-          </select></label>
-          <label>Temporada<select name="temporada">
-            <option value="creciente">Creciente</option><option value="vaciante">Vaciante</option>
-          </select></label>
-          <label>Distancia (km)<input type="number" name="distancia_km" min={1} max={3000} step="any" required /></label>
-          <button>{cargando ? "Calculando estimación..." : "Consultar mi recorrido"}</button>
-        </fieldset>
+    <section className="panel">
+      <h1>Estimar tiempo de viaje</h1>
+      <p className="intro">
+        Elige origen, destino y datos del viaje. La API te devuelve una estimacion en horas.
+      </p>
+
+      <form onSubmit={onSubmit}>
+        <label>
+          Origen
+          <select value={origen} onChange={onCambiarOrigen} required disabled={cargandoRutas}>
+            <option value="">{cargandoRutas ? "Cargando..." : "Selecciona"}</option>
+            {listaOrigenes.map((o) => (
+              <option key={o} value={o}>{capitalizar(o)}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          Destino
+          <select
+            value={destino}
+            onChange={(e) => setDestino(e.target.value)}
+            required
+            disabled={!origen || cargando}
+          >
+            <option value="">Selecciona</option>
+            {listaDestinos.map((d) => (
+              <option key={d} value={d}>{capitalizar(d)}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          Embarcacion
+          <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
+            <option value="lancha">Lancha</option>
+            <option value="rapido">Rapido</option>
+            <option value="ferry">Ferry</option>
+          </select>
+        </label>
+
+        <label>
+          Sentido
+          <select value={sentido} onChange={(e) => setSentido(e.target.value)}>
+            <option value="bajada">Bajada</option>
+            <option value="surcada">Surcada</option>
+          </select>
+        </label>
+
+        <label>
+          Temporada
+          <select value={temporada} onChange={(e) => setTemporada(e.target.value)}>
+            <option value="creciente">Creciente</option>
+            <option value="vaciante">Vaciante</option>
+          </select>
+        </label>
+
+        <label>
+          Distancia (km)
+          <input
+            type="number"
+            min="1"
+            max="3000"
+            step="any"
+            value={distancia}
+            onChange={(e) => setDistancia(e.target.value)}
+            required
+          />
+        </label>
+
+        <button type="submit" disabled={cargando || cargandoRutas || rutas.length === 0}>
+          {cargando ? "Calculando..." : "Estimar"}
+        </button>
       </form>
-      {errorRutas && <p className="error" role="alert">{errorRutas}</p>}
-      {error && <p className="error" role="alert">{error}</p>}
-      <div role="status">{resultado && <div className="resultado">
-        <strong>≈ {formato.format(resultado.horas_estimadas)} h</strong>
-        {resultado.metodo === "publicado" && (
-          <p>Tiempo publicado para esta ruta y embarcación, sin ajuste por distancia ingresada, temporada o sentido seleccionado. <a href={resultado.fuente_url}>{resultado.fuente}</a></p>
-        )}
-        {resultado.metodo === "referencial" && (
-          <p>Estimación referencial con una velocidad supuesta de {formato.format(resultado.velocidad_referencia_kmh)} km/h.</p>
-        )}
-        {resultado.version_modelo && (
-          <p>Error absoluto medio en prueba de {formato.format(resultado.mae_horas)} h · Modelo v{resultado.version_modelo}</p>
-        )}
-      </div>}</div>
+
+      {error && <p className="error">{error}</p>}
+
+      {resultado && (
+        <div className="resultado">
+          <strong>≈ {Number(resultado.horas_estimadas).toFixed(1)} h</strong>
+
+          {resultado.metodo === "publicado" && (
+            <p>
+              Tiempo publicado (sin ajuste por distancia/temporada/sentido).{" "}
+              <a href={resultado.fuente_url}>{resultado.fuente}</a>
+            </p>
+          )}
+
+          {resultado.metodo === "referencial" && (
+            <p>
+              Estimacion referencial a {Number(resultado.velocidad_referencia_kmh).toFixed(1)} km/h.
+            </p>
+          )}
+
+          {resultado.version_modelo && (
+            <p>
+              MAE prueba: {Number(resultado.mae_horas).toFixed(2)} h · modelo v{resultado.version_modelo}
+            </p>
+          )}
+        </div>
+      )}
     </section>
   );
-}
-
-function nombreVisible(nombre) {
-  return nombre.split(" ").map((palabra) =>
-    palabra ? palabra[0].toLocaleUpperCase("es-PE") + palabra.slice(1) : palabra
-  ).join(" ");
 }

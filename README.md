@@ -1,115 +1,104 @@
 # RíoRutas
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![Django REST Framework](https://img.shields.io/badge/DRF-3.16+-a30000)](https://www.django-rest-framework.org/)
-[![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
-[![TensorFlow / Keras](https://img.shields.io/badge/TensorFlow%2FKeras-2.21%20%2F%203.15-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-334155?style=flat-square&logo=python&logoColor=white)
+![Django 5.2](https://img.shields.io/badge/Django-5.2-334155?style=flat-square&logo=django&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-334155?style=flat-square&logo=react&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-334155?style=flat-square&logo=kotlin&logoColor=white)
 
-Estima cuántas horas dura un viaje fluvial en Loreto según el origen, el destino, la embarcación, el sentido y la temporada.
+Aplicación web y Android para estimar la duración de viajes fluviales y clasificar embarcaciones a partir de fotografías.
 
-## Captura
+## Panorama general
 
-Página «Estimar tiempo» con el modelo de prueba: Iquitos → Nauta, lancha, bajada, creciente, 120 km.
+RíoRutas reúne dos consultas sobre el transporte fluvial amazónico. La estimación toma un par de puertos y las condiciones del viaje para devolver una duración aproximada. La clasificación identifica el tipo de embarcación a partir de una foto y permite consultar los resultados recientes desde ambos clientes.
 
-![Estimación de Iquitos a Nauta: aproximadamente 11.2 h, con un error medio de 1.48 h](docs/img/estimar-tiempo.png)
+## Funcionalidades
 
-## Equipo y curso
+- **Estimación de viajes.** Usa el origen, el destino, la embarcación, el sentido, la temporada y la distancia. Android presenta el resultado en horas y minutos.
+- **Clasificación de embarcaciones.** Reconoce cuatro clases: `lancha`, `rapido`, `ferry` y `otro`. Android admite fotos de la cámara y la galería, y la web admite archivos de imagen.
+- **Inferencia local.** TensorFlow.js ejecuta el clasificador en el navegador y LiteRT lo ejecuta en Android. La foto permanece en el dispositivo.
+- **Historial centralizado.** Django registra la clase, la confianza, el origen del resultado y la fecha de creación. Los clientes muestran las cinco clasificaciones más recientes.
 
-| | |
-|---|---|
-| Curso | Seminario de Complementación Práctica II (PIAD-530) |
-| NRC / sección | 53384 · SNT26-1 |
-| Carrera | Ingeniería de Software con Inteligencia Artificial · Semestre V |
-| Docente | Ing. Mtro. Christian Arévalo Jesús |
-| Autor | Danilo Said Bardales Panduro |
-
-## Arquitectura
-
-El entrenamiento ocurre una vez. Django carga los artefactos y responde cada consulta sin volver a entrenar. La API de predicción es un servicio aparte del CRUD.
+## Arquitectura del sistema
 
 ```mermaid
 flowchart LR
-  mysql[(MySQL)] --> csv[viajes.csv]
-  csv --> colab[Colab entrena]
-  colab --> arte[modelo, preprocesador y metadata]
-  arte --> api["Django POST /api/predecir/"]
-  api --> react[React · Estimar tiempo]
+    TM["Teachable Machine"] --> TFJS["Modelo TensorFlow.js"]
+    TM --> TFL["Modelo TFLite floating point"]
+    TFJS --> WEB["Web · React"]
+    TFL --> AND["Android · Kotlin"]
+    WEB <-->|"Rutas, estimaciones e historial"| API["API REST · Django"]
+    AND <-->|"Rutas, estimaciones e historial"| API
+    API --> PRED["Modelo de duración · Keras y preprocesador"]
+    API <-->|"Clasificaciones"| DB[("SQLite")]
 ```
 
-## Stack
+La API ejecuta el modelo de duración. Cuando ese modelo no está disponible, consulta los tiempos publicados y, si tampoco encuentra una coincidencia, estima a partir de la distancia y una velocidad referencial ajustada por sentido y temporada.
 
-| Capa | Tecnología |
-|---|---|
-| Datos | MySQL 8. Exportación con `ml/exportar.sql`. |
-| Entrenamiento | Google Colab, pandas, scikit-learn, TensorFlow y Keras. Cuaderno `ml/S05_T07_Entrenamiento_Equipo.ipynb`. |
-| API | Python 3.12, Django 5.2, Django REST Framework y django-cors-headers. |
-| Frontend | React 19 y Vite 7, en `http://localhost:5173`. |
-| Modelo de prueba | TensorFlow 2.21.0, Keras 3.15.1, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.1 y joblib 1.6.0. |
+## Stack tecnológico
 
-## Instalación y ejecución en Windows
+| Capa | Tecnología | Versión o requisito | Responsabilidad |
+| --- | --- | --- | --- |
+| API REST | Python, Django, Django REST Framework | Python 3.12, Django 5.2.x, DRF ≥3.16 y <4 | Validar datos, estimar viajes y gestionar el historial |
+| Persistencia local | SQLite | Motor configurado por Django | Guardar las clasificaciones |
+| Web | React, Vite | 19.2.5, 7.3.2 | Interfaz web y servidor de desarrollo |
+| Clasificación web | TensorFlow.js | 4.22.0 | Ejecutar el modelo en el navegador |
+| Android | Kotlin, ViewBinding, Retrofit | Kotlin 2.4.21, Retrofit 2.11.0, SDK mínimo 24 | Interfaz nativa y consumo de la API |
+| Clasificación Android | LiteRT | 2.3.0 | Ejecutar el modelo TFLite en el teléfono |
+| Modelo de duración | TensorFlow, Keras, scikit-learn, joblib | 2.21.0, 3.15.1, 1.9.1, 1.6.0 | Entrenar, cargar y ejecutar el modelo y su preprocesador |
+| Entrenamiento de imágenes | Teachable Machine | Image Project · Standard | Entrenar y exportar el clasificador |
 
-Hace falta Python 3.12 y Node.js compatible con Vite 7. Para entrenar con viajes reales hace falta acceso a MySQL y a esos registros. Abre dos terminales desde la raíz del proyecto.
+## Capturas de la aplicación
 
-### Terminal 1: API Django
+**Teachable Machine · Vista previa del clasificador**
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r .\riorutas-ml\requirements.txt
-python .\riorutas-ml\manage.py runserver 8000
-```
+<img src="ml/teachable-machine/vista-previa-lancha.png" width="760" alt="Teachable Machine muestra una predicción de lancha con 100 % de confianza">
 
-La API queda en `http://localhost:8000`. La primera predicción tarda unos segundos: ahí se carga el modelo. Las siguientes usan la caché.
+**Android · Estimación y clasificación**
 
-### Terminal 2: frontend
+| Estimar tiempo | Clasificar foto |
+| :---: | :---: |
+| <img src="docs/img/android-estimar-tiempo.jpeg" width="260" alt="Android muestra una estimación de 1 h 54 min para Indiana a Iquitos"> | <img src="docs/img/android-clasificar-foto.jpeg" width="260" alt="Android clasifica una foto como lancha con 99 % de confianza"> |
 
-```powershell
-Set-Location .\frontend
-npm ci
-npm run dev
-```
+<details>
+<summary>Historial y ayuda en Android</summary>
 
-Abre `http://localhost:5173`. Por defecto el frontend consulta `http://localhost:8000`. Si la API está en otra dirección, configura `VITE_ML_URL` en `frontend/.env` usando `frontend/.env.example`.
+| Historial | Ayuda |
+| :---: | :---: |
+| <img src="docs/img/android-historial.jpeg" width="260" alt="Historial de clasificaciones hechas en Android y web"> | <img src="docs/img/android-ayuda-clasificacion.jpeg" width="260" alt="Diálogo que explica el procesamiento local de la fotografía"> |
 
-### Pruebas y compilación
+</details>
 
-```powershell
-.\.venv\Scripts\python.exe .\riorutas-ml\manage.py test prediccion
-Set-Location .\frontend
-npm run build
-```
+## Flujo de machine learning
 
-### Volver a entrenar con datos reales
+### Clasificación de imágenes
 
-1. Revisa y adapta `ml/exportar.sql` al esquema de MySQL. Si `viaje` no tiene `sentido` ni `temporada`, ejecuta antes `ml/migracion_sentido_temporada.sql`. Exporta solo los campos del entrenamiento como `viajes.csv`. No incluyas nombres de pasajeros ni otros datos personales.
-2. Ejecuta `ml/S05_T07_Entrenamiento_Equipo.ipynb` en Colab con el CSV real. El cuaderno pide al menos 300 filas válidas y solo exporta el modelo si su MAE de prueba es menor que la de la base.
-3. Descarga `riorutas-artefactos.zip` y extrae los archivos en `riorutas-ml/prediccion/modelos/`, en lugar de los de prueba.
-4. Instala las versiones que el cuaderno deja en `requirements.txt`. Tienen que coincidir TensorFlow, Keras, scikit-learn, NumPy y pandas con las del entrenamiento.
-5. Reinicia Django. Con `modelo_tiempo.keras`, `preprocesador.joblib` y `metadata.json`, la API usa el modelo y `/api/rutas/` ofrece las rutas del entrenamiento.
+1. Crear un proyecto **Image Project → Standard** en Teachable Machine. Usar al menos 60 fotos propias por clase para entrenar y reservar 10 fotos adicionales por clase para la prueba independiente.
+2. Ejecutar el entrenamiento con 50 épocas, batch de 16 y learning rate de 0,001. Guardar el proyecto en Drive y exportar desde **Under the hood** la precisión por clase y la matriz de confusión.
+3. Exportar el modelo en los formatos de la tabla. Ambos clientes recortan la imagen al centro, ajustan el tamaño de entrada y normalizan los canales RGB al intervalo `[-1, 1]`. La clase con mayor puntuación se muestra junto a su confianza.
 
-El repositorio ya incluye `ml/viajes.csv` (columna `fuente = DATOS_DE_PRUEBA`) y los artefactos de `riorutas-ml/prediccion/modelos/`. Sirven para ensayar. `python ml/generar_viajes_prueba.py` los regenera. Hay que reemplazarlos con la exportación de MySQL y la salida de Colab. No publiques datos personales.
+| Exportación | Archivos | Destino |
+| --- | --- | --- |
+| TensorFlow.js | `model.json`, `metadata.json`, `weights.bin` | `frontend/public/modelo-embarcaciones/` |
+| TensorFlow Lite · Floating point | `model_unquant.tflite`, `labels.txt` | `android/app/src/main/assets/` |
 
-Si los artefactos no están, la API puede devolver un tiempo publicado para una ruta y embarcación conocidas. Ese valor no se ajusta por la distancia, el sentido ni la temporada. En otras combinaciones responde una estimación referencial con una velocidad supuesta. Eso no es una predicción entrenada.
+El [cuaderno de estimación](ml/S05_T07_Entrenamiento_Equipo.ipynb) usa `viajes.csv`, separa los conjuntos de entrenamiento, validación y prueba, codifica variables categóricas con `OneHotEncoder` y escala las numéricas con `StandardScaler`. Exporta el modelo Keras, el preprocesador y los metadatos que consume Django.
 
-## API
+## Referencia de la API
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| `GET` | `/api/rutas/` | Rutas del entrenamiento. Si no hay modelo, usa las rutas publicadas disponibles. |
-| `POST` | `/api/predecir/` | Recibe un viaje y devuelve la duración estimada, el margen y la versión. |
-| `GET` | `/api/modelo/` | Metadatos del modelo cuando está instalado. |
+Base URL local: `http://localhost:8000`. Las solicitudes POST usan `Content-Type: application/json`.
 
-CORS permite `http://localhost:5173`.
+| Método | Endpoint | Responsabilidad |
+| --- | --- | --- |
+| GET | `/api/rutas/` | Lista los pares de origen y destino disponibles |
+| POST | `/api/predecir/` | Estima la duración del viaje en horas |
+| GET | `/api/modelo/` | Devuelve los metadatos del modelo de duración |
+| GET | `/api/clasificaciones/` | Lista las clasificaciones de la más reciente a la más antigua |
+| POST | `/api/clasificaciones/` | Registra el resultado de una clasificación |
+| GET | `/api/clasificaciones/{id}/` | Consulta una clasificación por ID |
 
-Petición de ejemplo:
+### Estimar una duración
 
-```http
-POST http://localhost:8000/api/predecir/
-Content-Type: application/json
-```
+Cuerpo de `POST /api/predecir/`.
 
 ```json
 {
@@ -118,117 +107,175 @@ Content-Type: application/json
   "tipo_embarcacion": "lancha",
   "sentido": "bajada",
   "temporada": "creciente",
-  "distancia_km": 120
+  "distancia_km": 100
 }
 ```
 
-Respuesta real del modelo de prueba (`200`):
+Respuesta `200 OK` con el modelo de prueba incluido.
 
 ```json
 {
-  "horas_estimadas": 11.2,
+  "horas_estimadas": 10.1,
   "mae_horas": 1.4773,
   "version_modelo": "1.0"
 }
 ```
 
-Al ser inválido nos responde `400` y obviamente nombra el campo. Esta petición omite el destino, al usar un tipo y un sentido que no existen ademas que la distancia es menor que 1:
+La distancia admite valores finitos entre 1 y 3000 km. Los sentidos aceptados son `bajada` y `surcada`. Android muestra `surcada` como **Subida**. Con el modelo activo, un par ajeno a las rutas de entrenamiento devuelve `400 Bad Request`. Las respuestas alternativas identifican el método como `publicado` o `referencial`.
+
+### Registrar una clasificación
+
+Cuerpo de `POST /api/clasificaciones/`.
 
 ```json
 {
-  "origen": "Iquitos",
-  "tipo_embarcacion": "bote",
-  "sentido": "lateral",
-  "temporada": "creciente",
-  "distancia_km": 0
+  "tipo": "lancha",
+  "confianza": 0.99,
+  "origen": "android"
 }
 ```
+
+Respuesta `201 Created` en la base de pruebas:
 
 ```json
 {
-  "destino": ["Este campo es requerido."],
-  "tipo_embarcacion": ["\"bote\" no es una elección válida."],
-  "sentido": ["\"lateral\" no es una elección válida."],
-  "distancia_km": ["Asegúrese de que este valor es mayor o igual a 1."]
+  "id": 1,
+  "tipo": "lancha",
+  "confianza": 0.99,
+  "origen": "android",
+  "creado": "2026-12-04T02:10:18.405883-05:00"
 }
 ```
 
-Los valores admitidos son `lancha`, `rapido` o `ferry`; `surcada` o `bajada`; `creciente` o `vaciante`. La distancia va de 1 a 3000 km.
+La API genera `id` y `creado`. El campo `confianza` admite valores de 0 a 1 y `origen` admite `web` o `android`.
 
-## Resultados del modelo
+## Inicio rápido
 
-Cifras del modelo de prueba entrenado con `ml/viajes.csv` (`fuente = DATOS_DE_PRUEBA`). En `metadata.json` el MAE del modelo es 1,4773 h y el de la base 18,3249 h; la tabla los muestra redondeados. Se reemplazan con los resultados de Colab cuando el equipo entrene con los viajes de MySQL.
+Requisitos para Windows: Python 3.12 y Node.js 20.19 o posterior dentro de la rama 20, o Node.js 22.12 o posterior. Para Android, instala Android Studio o las herramientas del SDK, JDK 17 y Android SDK 35. El Gradle Wrapper usa Gradle 8.14.4.
 
-| Métrica | Resultado |
-|---|---|
-| Viajes válidos | 480 (datos de prueba) |
-| MAE del modelo | 1,48 h (datos de prueba) |
-| MAE de la línea base | 18,32 h (datos de prueba) |
-| ¿La MAE del modelo es menor que la base? | Sí (1,48 h es menor que 18,32 h), con datos de prueba |
+### API
 
-La base predice siempre el promedio de las duraciones de entrenamiento. La red es la del cuaderno: 64 y 32 unidades ReLU, salida softplus, Adam, error cuadrático y parada anticipada.
+Desde la raíz del repositorio, en PowerShell:
 
-![Curva de pérdida del entrenamiento de prueba](docs/img/curva-perdida.png)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r .\riorutas-ml\requirements.txt
+python .\riorutas-ml\manage.py migrate
+python .\riorutas-ml\manage.py runserver 8000
+```
 
-![Duración real frente a la estimada en el conjunto de prueba](docs/img/real-vs-predicho.png)
+### Web
 
-La curva corresponde al entrenamiento de prueba (semilla 42, misma red). El gráfico de dispersión usa el modelo guardado en el repositorio, sobre las filas de prueba.
+En otra terminal, desde la raíz:
 
-## Estructura de carpetas
+```powershell
+Set-Location .\frontend
+npm ci
+npm run dev
+```
+
+Abre `http://localhost:5173/estimar` o `http://localhost:5173/clasificar`. Vite usa `http://localhost:8000` como API por defecto. Para cambiarla, configura `VITE_ML_URL` como en [frontend/.env.example](frontend/.env.example).
+
+## Despliegue en Android
+
+### Emulador
+
+Con Django activo, abre la carpeta `android` en Android Studio y ejecuta la app en un emulador. La URL predeterminada `http://10.0.2.2:8000/` apunta al equipo anfitrión.
+
+### Teléfono por USB
+
+Con Django activo en el puerto 8000, habilita la depuración USB y autoriza el equipo en el teléfono. Con `adb` en el PATH, ejecuta desde la raíz:
+
+```powershell
+adb devices
+adb reverse tcp:8000 tcp:8000
+Set-Location .\android
+.\gradlew.bat :app:assembleDebug "-PriorutasApiBaseUrl=http://127.0.0.1:8000/"
+adb install -r .\app\build\outputs\apk\debug\app-debug.apk
+```
+
+### Teléfono por Wi-Fi
+
+Conecta ambos dispositivos a la misma red. Usa `ipconfig` para encontrar la IPv4 de la PC y reemplaza `192.168.101.2` en estos comandos. En la terminal de Django, desde la raíz y con el entorno virtual activo:
+
+```powershell
+$env:DJANGO_ALLOWED_HOSTS = 'localhost,127.0.0.1,10.0.2.2,192.168.101.2'
+python .\riorutas-ml\manage.py runserver 0.0.0.0:8000
+```
+
+En otra terminal, desde la raíz:
+
+```powershell
+Set-Location .\android
+.\gradlew.bat :app:assembleDebug "-PriorutasApiBaseUrl=http://192.168.101.2:8000/"
+```
+
+Instala `android/app/build/outputs/apk/debug/app-debug.apk` en el teléfono. Abre `http://192.168.101.2:8000/api/rutas/` desde su navegador para comprobar la conexión.
+
+## Estructura del proyecto
 
 ```text
 .
-├── README.md
-├── T07_RioRutas_instrucciones_copilot.md
-├── docs/img/
-│   ├── estimar-tiempo.png
-│   ├── curva-perdida.png
-│   └── real-vs-predicho.png
+├── android/app/src/main/
+│   ├── assets/                        # Modelo TFLite y etiquetas
+│   ├── java/                          # Interfaz Android y clientes REST
+│   └── res/                           # Layouts y recursos
+├── docs/img/                          # Capturas y gráficos
 ├── frontend/
-│   ├── src/pages/EstimarTiempo.jsx
-│   ├── src/main.jsx
-│   └── .env.example
-├── ml/
-│   ├── S05_T07_Entrenamiento_Equipo.ipynb
-│   ├── exportar.sql
-│   ├── generar_viajes_prueba.py
-│   ├── migracion_sentido_temporada.sql
-│   ├── semilla_viajes_prueba.sql
-│   ├── solicitud_datos_apn.md
-│   └── viajes.csv
+│   ├── public/modelo-embarcaciones/    # Modelo TensorFlow.js
+│   └── src/pages/                      # Estimación y clasificación web
+├── ml/                                # Datos de prueba y cuaderno de entrenamiento
 └── riorutas-ml/
-    ├── manage.py
-    ├── requirements.txt
-    ├── config/
-    └── prediccion/
-        ├── ml.py
-        ├── serializers.py
-        ├── views.py
-        ├── tests.py
-        └── modelos/
-            ├── modelo_tiempo.keras
-            ├── preprocesador.joblib
-            └── metadata.json
+    ├── config/                        # Rutas y configuración de Django
+    ├── prediccion/                    # Estimación y artefactos del modelo
+    └── vision/                        # API y persistencia del historial
 ```
 
-## Preguntas
+## Evaluación de modelos
 
-**¿Qué significa una MAE de unos 1,5 h para un pasajero?**
+### Clasificador de embarcaciones
 
-La llegada estimada suele equivocarse en alrededor de una hora y media. Conviene salir con ese margen: la cifra orienta el viaje eso quiere decir que no es un horario exacto.
+| Clase | Fotos reservadas | Aciertos | Precisión por clase |
+| --- | ---: | --- | --- |
+| `lancha` | 10 | Pendiente | Pendiente |
+| `rapido` | 10 | Pendiente | Pendiente |
+| `ferry` | 10 | Pendiente | Pendiente |
+| `otro` | 10 | Pendiente | Pendiente |
+| **Total** | **40** | Pendiente | Pendiente |
 
-**¿Por qué el preprocesador se guarda aparte y no se vuelve a entrenar en Django?**
+La matriz de confusión y la captura de precisión por clase están pendientes. Sus nombres previstos son `ml/teachable-machine/matriz-confusion.png` y `ml/teachable-machine/precision-por-clase.png`. El enlace al proyecto de Drive también está pendiente.
 
-En el entrenamiento aprendió las categorías del one-hot y la media y la desviación de la distancia. en  Django solo aplica esa misma transformación a cada consulta. Es decir debemos ajustarlo de nuevo con una fila si cambiará de escala y la red recibiría números distintos de los que vio al entrenar.
+La [vista previa de Teachable Machine](ml/teachable-machine/vista-previa-lancha.png) y las capturas de Android muestran la confianza de predicciones individuales. La evaluación global requiere comparar las predicciones con las etiquetas reales del conjunto independiente.
 
-**¿Qué pasa si alguien pide una ruta que no estaba en el entrenamiento?**
+### Estimador de duración
 
-El `OneHotEncoder` usa `handle_unknown="ignore"`: una categoría nueva no rompe la transformación; sus columnas quedan en cero. La estimación se apoya entonces en la distancia y en el resto de variables, y es menos confiable. Además, si el par origen–destino no figura en `rutas_entrenamiento` de `metadata.json`, la API responde 400.
+Los metadatos del modelo de prueba v1.0 registran 480 viajes de prueba generados, de los cuales 96 forman el conjunto de evaluación. El MAE del modelo es **1,4773 h** y el del baseline que predice el promedio del entrenamiento es **18,3249 h**. Estas cifras corresponden a los datos de prueba del repositorio. El desempeño con viajes reales queda por confirmar.
 
-## Declaración de uso de IA
+## Decisiones técnicas
 
-- Herramienta(s): GitHub Copilot (versión gratuita).
-- Para qué la usamos (pasos concretos): Le pedimos que generara y ajustara el código de la API Django de predicción, la página React «Estimar tiempo», el cuaderno de entrenamiento, el script de datos de prueba, las pruebas, los pines de `requirements.txt` y la redacción de este README. Con esa ayuda implementamos la carga de rutas desde la API, mejoramos la interfaz, escribimos las pruebas y preparamos la documentación.
-- Qué parte del código o del texto vino de la IA: De GitHub Copilot (versión gratuita) salieron `ml/generar_viajes_prueba.py`, el `ml/viajes.csv` de prueba, `ml/semilla_viajes_prueba.sql`, `ml/migracion_sentido_temporada.sql`, los artefactos del modelo de prueba en `riorutas-ml/prediccion/modelos/`, las pruebas de predicción en `riorutas-ml/prediccion/tests.py`, los pines de TensorFlow, Keras, scikit-learn, NumPy, pandas y joblib en `requirements.txt`, y la redacción de este README. También vino de esa ayuda la carga de rutas desde la API, los ajustes de la interfaz, las pruebas y la documentación.
-- Cómo verificamos que funcionaba: Ejecutamos `manage.py test prediccion` y pasaron las 4 pruebas. El frontend compiló con `npm run build`. La petición POST de ejemplo (Iquitos, Nauta, lancha, bajada, creciente, 120 km) respondió `{"horas_estimadas": 11.2, "mae_horas": 1.4773, "version_modelo": "1.0"}`. Con los datos de prueba, el MAE del modelo fue 1,48 h y el de la base 18,32 h.
-- Qué cambiamos de lo que propuso: Revisamos los nombres de los campos y las rutas de Loreto, y aclaramos que los datos y el modelo son de prueba y que se reemplazarán con los reales de Colab. Si el equipo cambió algo más, debe ajustarlo en este apartado.
+- **Inferencia local.** Los artefactos del clasificador se distribuyen con cada cliente. La clasificación puede ejecutarse una vez cargado el modelo aunque el servidor esté inaccesible.
+- **Preprocesamiento equivalente.** Ambos clientes recortan la imagen al centro, la redimensionan a 224 × 224 y convierten cada canal con `pixel / 127.5 - 1`.
+- **Modelo floating point.** Android usa la exportación `model_unquant.tflite` de Teachable Machine y el orden de clases definido en `labels.txt`.
+- **Separación entre inferencia y almacenamiento.** La API recibe los metadatos de clasificación. La consulta y el registro del historial, así como la estimación de viajes, dependen de la conexión con Django.
+
+## Entregables académicos
+
+**Seminario de Complementación Práctica II (PIAD-530)** · NRC 53384 · SNT26-1.
+Ingeniería de Software con Inteligencia Artificial · Semestre V.
+
+Autor: Danilo Said Bardales Panduro · Docente: Ing. Mtro. Christian Arévalo Jesús.
+Rama: `t08-clasificador-embarcaciones`.
+
+- **Video.** `S05_T08_Video_<Apellidos>.mp4`, máximo 3 minutos. Mostrar la matriz de confusión, una clasificación en la web, una en Android y el historial con ambos orígenes.
+- **Sustentación.** Explicar por qué la foto permanece en el dispositivo, qué clase presenta más confusiones y qué ocurre si Android omite la normalización a `[-1, 1]`.
+
+### Declaración de uso de IA · T08
+
+- **Herramientas.** GitHub Copilot versión gratis y OpenAI Codex.
+- **Uso de GitHub Copilot.** Borrador de la app `vision`, endpoint de clasificaciones y estructura del README de la T08.
+- **Uso de OpenAI Codex.** Implementación y ajustes de las pantallas de estimación y clasificación en Android, integración de la cámara, navegación y revisión técnica del README.
+- **Aporte declarado de IA (~50 %).** Modelo, serializer y admin de `vision`, y plantilla del README de la T08.
+- **Aporte propio declarado (~50 %).** `ClasificarFoto.jsx`, `main.jsx`, Android (Activity, ViewModel y repositorio), entrenamiento y etiquetas en Teachable Machine.
+- **Verificación declarada.** La ruta `/clasificar` muestra la clase y su confianza. El historial de `/api/clasificaciones/` registra una fila con origen `web`.
+- **Fotos y etiquetas.** El equipo las seleccionó y preparó por su cuenta, sin asistencia de IA.

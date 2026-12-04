@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EEEEEE"
+    android:orientation="vertical">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:accessibilityHeading="true"
+                android:text="@string/titulo" android:textColor="#111111" android:textSize="28sp" android:textStyle="bold" />
+
+            <ImageButton android:id="@+id/btnAyuda" android:layout_width="48dp" android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ayuda_clasificacion" android:src="@drawable/ic_ayuda" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="260dp"
+            android:layout_marginTop="12dp" app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp" app:cardElevation="3dp">
+
+            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+                <LinearLayout android:id="@+id/fotoVacia" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:orientation="vertical" android:gravity="center_horizontal">
+
+                    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_gravity="center"
+                            android:importantForAccessibility="no" android:src="@drawable/ic_embarcacion" />
+                    </FrameLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="24dp"
+                        android:text="@string/foto_vacia" android:textColor="#111111" android:textSize="15sp" />
+                </LinearLayout>
+
+                <ImageView android:id="@+id/imgFoto" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"
+                    android:contentDescription="@string/foto_a_clasificar" android:scaleType="centerCrop" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTomar" android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1"
+                android:insetTop="0dp" android:insetBottom="0dp"
+                android:text="@string/camara" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="16sp"
+                app:backgroundTint="#111111" app:cornerRadius="26dp"
+                app:icon="@drawable/ic_camara" app:iconGravity="textStart" app:iconSize="20dp"
+                app:iconTint="#FFFFFF" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnElegir" android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:layout_marginStart="12dp"
+                android:insetTop="0dp" android:insetBottom="0dp"
+                android:text="@string/galeria" android:textAllCaps="false"
+                android:textColor="#111111" android:textStyle="bold" android:textSize="16sp"
+                app:backgroundTint="#FFFFFF" app:cornerRadius="26dp"
+                app:icon="@drawable/ic_galeria" app:iconGravity="textStart" app:iconSize="20dp"
+                app:iconTint="#111111" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/txtResultado" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" android:textColor="#111111"
+            android:textSize="22sp" android:textStyle="bold" android:visibility="gone" />
+
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="15dp" app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp" app:cardElevation="3dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true"
+                    android:text="@string/ultimas" android:textColor="#111111"
+                    android:textSize="18sp" android:textStyle="bold" />
+
+                <TextView android:id="@+id/txtHistorial" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="@string/historial_vacio" android:textColor="#333333" />
+
+                <LinearLayout android:id="@+id/filasHistorial" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:orientation="vertical" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    </ScrollView>
+
+    <include android:id="@+id/navegacion" layout="@layout/navegacion_monocroma"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" android:layout_marginBottom="8dp" />
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:minHeight="52dp"
+    android:background="@drawable/fondo_fila_clasificacion" android:gravity="center_vertical"
+    android:paddingHorizontal="12dp" android:paddingVertical="8dp">
+
+    <ImageView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/fondo_origen_clasificacion"
+        android:backgroundTint="#111111" android:importantForAccessibility="no"
+        android:padding="7dp" android:src="@drawable/ic_embarcacion" android:tint="#FFFFFF" />
+
+    <TextView android:id="@+id/tipo" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="10dp" android:textColor="#111111" android:textSize="15sp" />
+
+    <TextView android:id="@+id/confianza" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp"
+        android:textColor="#111111" android:textSize="15sp" android:textStyle="bold" />
+
+    <TextView android:id="@+id/origen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+        android:minWidth="56dp" android:gravity="center" android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp" android:textSize="12sp"
+        android:background="@drawable/fondo_origen_clasificacion" />
+</LinearLayout>
