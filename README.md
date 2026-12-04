@@ -272,7 +272,7 @@ Rama: `t08-clasificador-embarcaciones`.
 
 ### Declaración de uso de IA · T08
 
-- **Herramientas.** GitHub Copilot y OpenAI Codex.
+- **Herramientas.** GitHub Copilot versión gratis y OpenAI Codex.
 - **Uso de GitHub Copilot.** Borrador de la app `vision`, endpoint de clasificaciones y estructura del README de la T08.
 - **Uso de OpenAI Codex.** Implementación y ajustes de las pantallas de estimación y clasificación en Android, integración de la cámara, navegación y revisión técnica del README.
 - **Aporte declarado de IA (~50 %).** Modelo, serializer y admin de `vision`, y plantilla del README de la T08.
